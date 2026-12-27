@@ -1,12 +1,8 @@
-
 "use strict";
 
-/* MAZE GRAPH
-   0 = North
-   1 = East
-   2 = South
-   3 = West
-*/
+/* =========================
+   MAZE CONFIGURATION
+========================= */
 
 const nodes = {
     S: [64, 400],
@@ -16,6 +12,7 @@ const nodes = {
     D: [650, 110],
     E: [410, 110],
     F: [92, 110],
+
     X1: [230, 232],
     X2: [410, 250],
     X3: [410, 200],
@@ -25,10 +22,15 @@ const nodes = {
 
 const definitions = [
     ["S", "A", [
-        [64, 400], [96, 400], [119, 391],
-        [142, 373], [166, 355], [188, 350],
+        [64, 400],
+        [96, 400],
+        [119, 391],
+        [142, 373],
+        [166, 355],
+        [188, 350],
         [230, 350]
     ]],
+
     ["A", "X1"],
     ["A", "B"],
     ["B", "X2"],
@@ -41,15 +43,28 @@ const definitions = [
     ["E", "F"]
 ];
 
-const barriers = new Set(["X1", "X2", "X3", "X4", "X5"]);
-const junctions = new Set(["A", "B", "C", "D", "E"]);
+const barriers = new Set([
+    "X1", "X2", "X3", "X4", "X5"
+]);
 
-const labels = ["North", "East", "South", "West"];
+const junctions = new Set([
+    "A", "B", "C", "D", "E"
+]);
+
+const labels = [
+    "North",
+    "East",
+    "South",
+    "West"
+];
+
 const shortHead = ["N", "E", "S", "W"];
 
-const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const clamp = (n, a, b) =>
+    Math.max(a, Math.min(b, n));
 
-const angleFor = h => (h - 1) * Math.PI / 2;
+const angleFor = h =>
+    (h - 1) * Math.PI / 2;
 
 const compass = angle =>
     ((Math.round(angle / (Math.PI / 2)) + 1) % 4 + 4) % 4;
@@ -58,7 +73,10 @@ const graph = Object.fromEntries(
     Object.keys(nodes).map(k => [k, []])
 );
 
-/* BUILD TAPE PATHS */
+
+/* =========================
+   MAZE PATH CALCULATIONS
+========================= */
 
 function makeEdge(from, to, points, key) {
 
@@ -67,7 +85,8 @@ function makeEdge(from, to, points, key) {
     for (let i = 1; i < points.length; i++) {
 
         lengths.push(
-            lengths[i - 1] + Math.hypot(
+            lengths[i - 1] +
+            Math.hypot(
                 points[i][0] - points[i - 1][0],
                 points[i][1] - points[i - 1][1]
             )
@@ -89,6 +108,7 @@ function makeEdge(from, to, points, key) {
             )
         )
     };
+
 }
 
 const edges = definitions.map(([a, b, p]) => {
@@ -125,7 +145,9 @@ function pointAt(edge, d) {
     while (
         i < edge.lengths.length - 1 &&
         edge.lengths[i] < n
-    ) i++;
+    ) {
+        i++;
+    }
 
     const a = edge.points[i - 1];
     const b = edge.points[i];
@@ -142,9 +164,13 @@ function pointAt(edge, d) {
             b[0] - a[0]
         )
     };
+
 }
 
-/* SIMULATION STATE */
+
+/* =========================
+   SIMULATION CONFIGURATION
+========================= */
 
 const $ = id => document.getElementById(id);
 
@@ -154,20 +180,47 @@ const ctx = canvas.getContext("2d");
 const W = 760;
 const H = 470;
 
-let mode, state, robot, route, motion;
-let edge, distance, playing, automatic, visited, returned;
+
+// Minimum durations for important automatic transitions.
+// Routine tracking continues at the selected speed.
+
+const AUTO_PACING = {
+    ST_WAIT_REL: 1500,
+    ST_ADVANCE: 1800,
+    ST_BACKUP: 650,
+    ST_PIVOT: 1250,
+    AT_DESTINATION: 2600
+};
+
+
+let mode;
+let state;
+let robot;
+let route;
+let motion;
+let edge;
+let distance;
+let playing;
+let automatic;
+let visited;
+let returned;
 
 let clock = 0;
 let lastFrame = 0;
+
 let frontUntil = 0;
 let rearUntil = 0;
 
 let heading = 1;
 
 const controlsAvailable = () =>
-    ["ST_TRACK", "ST_CLEAR", "AT_DESTINATION"].includes(state);
+    ["ST_TRACK", "ST_CLEAR", "AT_DESTINATION"]
+        .includes(state);
 
-/* TELEMETRY AND STATE DISPLAY */
+
+/* =========================
+   MOVEMENT LOG
+========================= */
 
 function log(text) {
 
@@ -180,47 +233,87 @@ function log(text) {
     while ($("log").children.length > 7) {
         $("log").lastElementChild.remove();
     }
+
 }
+
+
+/* =========================
+   STATE MANAGEMENT
+========================= */
 
 function setState(next, title, detail, record = true) {
 
+    const previous = state;
+
+    // Keep important decisions visible during routine
+    // line tracking and junction clearing.
+
+    const routine = automatic && (
+        title === "Clearing the junction" ||
+
+        (
+            title === "Following the tape" &&
+            previous !== "ST_WAIT_REL"
+        ) ||
+
+        title === "180° recovery pivot"
+    );
+
     state = next;
 
-    $("decision").textContent = title;
-    $("explanation").textContent = detail;
+    if (!routine) {
 
-    if (record) log(title + " — " + detail);
+        $("decision").textContent = title;
+        $("explanation").textContent = detail;
+
+    }
+
+    if (record) {
+        log(title + " — " + detail);
+    }
 
     updateUI();
 
 }
 
+
+/* =========================
+   UPDATE INTERFACE
+========================= */
+
 function updateUI() {
 
     $("mode").textContent = "MODE_" + mode;
+
     $("state").textContent = state;
+
     $("junction").textContent = route.length;
+
     $("heading").textContent = labels[heading];
 
     $("memory").textContent =
-        "[" + [
+        "[" +
+        [
             "E",
             ...route.map(r =>
-                r.outgoing ? shortHead[r.outgoing.heading] : "…"
+                r.outgoing
+                    ? shortHead[r.outgoing.heading]
+                    : "…"
             )
-        ].join(", ") + "]";
+        ].join(", ") +
+        "]";
 
     $("front").disabled = !(
-        state === "ST_WAIT_PRESS" || controlsAvailable()
+        state === "ST_WAIT_PRESS" ||
+        controlsAvailable()
     );
 
     $("rear").disabled = !controlsAvailable();
 
-    $("pause").disabled =
-        !(motion || state === "AT_DESTINATION") ||
-        state === "AT_DESTINATION";
+    $("pause").disabled = !motion;
 
-    $("pause").textContent = playing ? "Ⅱ Pause" : "▶ Resume";
+    $("pause").textContent =
+        playing ? "Ⅱ Pause" : "▶ Resume";
 
     $("hint").textContent =
         state === "ST_WAIT_PRESS"
@@ -235,15 +328,20 @@ function updateUI() {
         : controlsAvailable()
             ? mode === "RETURN"
                 ? "Rear: operator stop. Front before home: error halt."
-            : mode === "BACKOUT"
-                ? "Rear taps are ignored during dead-end recovery."
-                : "Try either bumper while tracking; barriers automatically simulate a front bump."
 
-        : "The robot is performing a movement transition; bumper scanning resumes during tracking.";
+                : mode === "BACKOUT"
+                    ? "Rear taps are ignored during dead-end recovery."
+
+                    : "Try either bumper while tracking; barriers automatically simulate a front bump."
+
+            : "The robot is performing a movement transition; bumper scanning resumes during tracking.";
 
 }
 
-/* RESET AND HALT */
+
+/* =========================
+   RESET SIMULATION
+========================= */
 
 function reset() {
 
@@ -258,8 +356,10 @@ function reset() {
     };
 
     route = [];
+
     motion = null;
     edge = null;
+
     distance = 0;
 
     playing = false;
@@ -284,8 +384,11 @@ function reset() {
 }
 
 function resume() {
+
     playing = true;
+
     updateUI();
+
 }
 
 function halt(title, detail) {
@@ -293,21 +396,41 @@ function halt(title, detail) {
     motion = null;
     playing = false;
 
-    setState("ST_HALTED", title, detail);
+    setState(
+        "ST_HALTED",
+        title,
+        detail
+    );
 
 }
 
 function error(detail) {
-    halt("Error halt", detail + " Both motors are disabled.");
+
+    halt(
+        "Error halt",
+        detail + " Both motors are disabled."
+    );
+
 }
 
-/* MOVEMENT ANIMATION */
+
+/* =========================
+   SMOOTH MOVEMENT TIMING
+========================= */
 
 function tween(ms, update, done) {
 
     motion = {
         elapsed: 0,
+
         duration: Math.max(1, ms),
+
+        realElapsed: 0,
+
+        minDuration: automatic
+            ? (AUTO_PACING[state] || 0)
+            : 0,
+
         update,
         done
     };
@@ -317,12 +440,29 @@ function tween(ms, update, done) {
 }
 
 function dwell(ms, done) {
-    tween(ms, () => {}, done);
+
+    tween(
+        ms,
+        () => {},
+        done
+    );
+
 }
 
+
+/* =========================
+   ROBOT MOVEMENT
+========================= */
+
 function move(
-    e, start, end, next, title,
-    detail, done, announce = true
+    e,
+    start,
+    end,
+    next,
+    title,
+    detail,
+    done,
+    announce = true
 ) {
 
     edge = e;
@@ -336,9 +476,15 @@ function move(
 
     heading = compass(sample.angle);
 
-    setState(next, title, detail, announce);
+    setState(
+        next,
+        title,
+        detail,
+        announce
+    );
 
     tween(
+
         Math.abs(end - start) / 146 * 1000,
 
         t => {
@@ -356,11 +502,15 @@ function move(
         },
 
         done
+
     );
 
 }
 
-/* TURNING / PIVOTING */
+
+/* =========================
+   ROBOT PIVOT
+========================= */
 
 function pivot(
     toAngle,
@@ -371,17 +521,25 @@ function pivot(
 
     const from = robot.angle;
 
-    let delta =
-        ((toAngle - from + Math.PI) % (Math.PI * 2)
-        + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    let delta = (
+        (
+            (toAngle - from + Math.PI) %
+            (Math.PI * 2) +
+            Math.PI * 2
+        ) %
+        (Math.PI * 2)
+    ) - Math.PI;
 
-    if (Math.abs(delta + Math.PI) < .01) {
+    // Firmware's 180-degree pivot is rightward.
+
+    if (Math.abs(delta + Math.PI) < 0.01) {
         delta = Math.PI;
     }
 
-    if (Math.abs(delta) < .01) {
+    if (Math.abs(delta) < 0.01) {
 
         robot.angle = toAngle;
+
         heading = compass(toAngle);
 
         done();
@@ -390,37 +548,55 @@ function pivot(
 
     }
 
-    setState("ST_PIVOT", title, detail);
+    setState(
+        "ST_PIVOT",
+        title,
+        detail
+    );
 
     tween(
 
         Math.abs(delta) / Math.PI * 800,
 
         t => {
+
             robot.angle = from + delta * t;
+
             heading = compass(robot.angle);
+
         },
 
         () => {
+
             robot.angle = toAngle;
+
             heading = compass(toAngle);
+
             done();
+
         }
 
     );
 
 }
 
-/* LINE TRACKING */
+
+/* =========================
+   TAPE FOLLOWING
+========================= */
 
 function track(e, fromDistance = 0, clear = false) {
 
     const finish = () => {
 
         if (mode === "RETURN") {
+
             returned.add(e.key);
+
         } else {
+
             visited.add(e.key);
+
         }
 
         arrive(e.to, e.from);
@@ -432,18 +608,23 @@ function track(e, fromDistance = 0, clear = false) {
         e,
         from,
         e.length,
+
         "ST_TRACK",
+
         "Following the tape",
 
         mode === "RETURN"
+
             ? "Tracking the line back toward the previous stored junction."
 
-        : mode === "BACKOUT"
-            ? "Tracking back to the original junction."
+            : mode === "BACKOUT"
 
-        : "Both motors move forward when the line sensor is within its calibrated band.",
+                ? "Tracking back to the original junction."
+
+                : "Both motors move forward when the line sensor is within its calibrated band.",
 
         finish,
+
         false
 
     );
@@ -453,9 +634,13 @@ function track(e, fromDistance = 0, clear = false) {
         move(
 
             e,
+
             fromDistance,
+
             fromDistance + 23,
+
             "ST_CLEAR",
+
             "Clearing the junction",
 
             "The outriggers must leave the intersection before the next junction can be counted.",
@@ -472,19 +657,39 @@ function track(e, fromDistance = 0, clear = false) {
 
 }
 
-/* JUNCTION SELECTION */
+
+/* =========================
+   SELECT JUNCTION EXIT
+========================= */
 
 function takeExit(e, detail) {
 
     if (!e) {
 
-        error("The left-or-straight rule cannot select a valid exit at this simulated junction.");
+        error(
+            "The left-or-straight rule cannot select a valid exit at this simulated junction."
+        );
 
         return;
 
     }
 
     const target = angleFor(e.heading);
+
+    const difference = Math.atan2(
+        Math.sin(target - robot.angle),
+        Math.cos(target - robot.angle)
+    );
+
+    if (automatic && Math.abs(difference) < 0.01) {
+
+        setState(
+            "ST_CLEAR",
+            "Continuing straight",
+            detail
+        );
+
+    }
 
     pivot(
 
@@ -508,46 +713,76 @@ function pickLeft(node, incoming) {
         e => e.to !== incoming
     );
 
-    return possible.find(e => e.heading === left)
-        || possible.find(e => e.heading === heading)
-        || null;
+    return (
+
+        possible.find(e => e.heading === left) ||
+
+        possible.find(e => e.heading === heading) ||
+
+        null
+
+    );
 
 }
 
-/* ARRIVAL AT JUNCTIONS AND DESTINATION */
+
+/* =========================
+   JUNCTION DETECTION
+========================= */
 
 function arrive(node, incoming) {
+
+    // RETURN TO START
 
     if (node === "S") {
 
         if (mode === "RETURN") {
 
             halt(
+
                 "Home reached",
+
                 "The robot has returned to the start. The stored junction index is zero and the motors are stopped."
+
             );
 
         } else {
 
-            error("The robot reached the starting section unexpectedly.");
+            error(
+                "The robot reached the starting section unexpectedly."
+            );
 
         }
 
         return;
 
     }
+
+
+    // DEAD ENDS
 
     if (barriers.has(node)) {
 
         if (mode === "EXPLORE") {
+
             frontTap(true);
+
         } else {
-            error("A barrier was reached during " + mode.toLowerCase() + ".");
+
+            error(
+                "A barrier was reached during " +
+                mode.toLowerCase() +
+                "."
+            );
+
         }
 
         return;
 
     }
+
+
+    // DESTINATION
 
     if (node === "F") {
 
@@ -560,19 +795,31 @@ function arrive(node, incoming) {
         }
 
         setState(
+
             "AT_DESTINATION",
+
             "Destination reached",
-            "Tap the rear bumper to switch from exploration to return. The simulator holds at the finish so you can test the operator input."
+
+            automatic
+
+                ? "The robot has reached the finish. The demonstration will simulate a rear bumper press to begin the return path."
+
+                : "Tap the rear bumper to switch from exploration to return. The simulator holds at the finish so you can test the operator input."
+
         );
 
         if (automatic) {
 
-            dwell(750, () => rearTap(true));
+            dwell(
+                750,
+                () => rearTap(true)
+            );
 
         } else {
 
             playing = false;
             motion = null;
+
             updateUI();
 
         }
@@ -580,6 +827,9 @@ function arrive(node, incoming) {
         return;
 
     }
+
+
+    // JUNCTION VALIDATION
 
     if (!junctions.has(node)) {
 
@@ -590,12 +840,23 @@ function arrive(node, incoming) {
     }
 
     setState(
+
         "ST_ADVANCE",
+
         "Junction detected",
+
         "The robot advances to center its axle and latches the left and right branch readings."
+
     );
 
+
+    // Visual timing only: the physical firmware uses
+    // timer overflows and sensor feedback.
+
     dwell(370, () => {
+
+
+        // RETURN MODE
 
         if (mode === "RETURN") {
 
@@ -603,24 +864,35 @@ function arrive(node, incoming) {
 
             if (!saved || saved.node !== node) {
 
-                error("The stored route does not match this junction.");
+                error(
+                    "The stored route does not match this junction."
+                );
 
                 return;
 
             }
 
-            const exit = edgeBetween(node, saved.incoming);
+            const exit = edgeBetween(
+                node,
+                saved.incoming
+            );
 
             route.pop();
 
             takeExit(
+
                 exit,
+
                 "MAZE_SOL supplies the opposite of the previous heading; the junction index decreases."
+
             );
 
             return;
 
         }
+
+
+        // EXPLORATION AND BACKOUT
 
         let entry;
 
@@ -630,7 +902,9 @@ function arrive(node, incoming) {
 
             if (!entry || entry.node !== node) {
 
-                error("The dead-end recovery did not reach the original junction.");
+                error(
+                    "The dead-end recovery did not reach the original junction."
+                );
 
                 return;
 
@@ -654,15 +928,17 @@ function arrive(node, incoming) {
 
         entry.outgoing = chosen;
 
-        const isLeft =
-            chosen && chosen.heading === (heading + 3) % 4;
+        const isLeft = chosen &&
+            chosen.heading === (heading + 3) % 4;
 
         takeExit(
 
             chosen,
 
             isLeft
+
                 ? "A left branch is available: choose it and store its heading."
+
                 : "No left branch is detected: continue straight and store the heading."
 
         );
@@ -671,7 +947,10 @@ function arrive(node, incoming) {
 
 }
 
-/* STARTING THE ROBOT */
+
+/* =========================
+   START ROBOT
+========================= */
 
 function start(auto) {
 
@@ -689,17 +968,31 @@ function start(auto) {
 
     );
 
-    dwell(420, () => track(edgeBetween("S", "A")));
+    dwell(
+
+        420,
+
+        () => track(edgeBetween("S", "A"))
+
+    );
 
 }
 
-/* FRONT BUMPER */
+
+/* =========================
+   FRONT BUMPER
+========================= */
 
 function frontTap(internal = false) {
 
-    if (!internal && $("front").disabled) return;
+    if (!internal && $("front").disabled) {
+        return;
+    }
 
     frontUntil = clock + 550;
+
+
+    // BEGIN MANUAL RUN
 
     if (state === "ST_WAIT_PRESS") {
 
@@ -708,6 +1001,9 @@ function frontTap(internal = false) {
         return;
 
     }
+
+
+    // FRONT CONTACT DURING RETURN
 
     if (mode === "RETURN") {
 
@@ -727,7 +1023,11 @@ function frontTap(internal = false) {
 
         } else {
 
-            error("A front bumper press before reaching the starting section is an error in return mode.");
+            error(
+
+                "A front bumper press before reaching the starting section is an error in return mode."
+
+            );
 
         }
 
@@ -735,9 +1035,14 @@ function frontTap(internal = false) {
 
     }
 
+
+    // COLLISION VALIDATION
+
     if (mode === "BACKOUT") {
 
-        error("A second front collision during backout is an error.");
+        error(
+            "A second front collision during backout is an error."
+        );
 
         return;
 
@@ -745,7 +1050,9 @@ function frontTap(internal = false) {
 
     if (!route.length) {
 
-        error("A collision before the first junction has no stored junction to recover to.");
+        error(
+            "A collision before the first junction has no stored junction to recover to."
+        );
 
         return;
 
@@ -759,8 +1066,15 @@ function frontTap(internal = false) {
 
     }
 
+
+    // BACKUP AND RECOVER
+
     const current = edge;
-    const backed = Math.max(0, distance - 18);
+
+    const backed = Math.max(
+        0,
+        distance - 18
+    );
 
     mode = "BACKOUT";
 
@@ -802,17 +1116,24 @@ function frontTap(internal = false) {
 
 }
 
-/* REAR BUMPER */
+
+/* =========================
+   REAR BUMPER
+========================= */
 
 function rearTap(internal = false) {
 
-    if (!internal && $("rear").disabled) return;
+    if (!internal && $("rear").disabled) {
+        return;
+    }
 
     rearUntil = clock + 550;
 
     if (mode === "BACKOUT") {
 
-        log("Rear bumper ignored during MODE_BACKOUT.");
+        log(
+            "Rear bumper ignored during MODE_BACKOUT."
+        );
 
         return;
 
@@ -860,7 +1181,10 @@ function rearTap(internal = false) {
 
 }
 
-/* BUTTON EVENT LISTENERS */
+
+/* =========================
+   BUTTON CONTROLS
+========================= */
 
 $("auto").addEventListener("click", () => {
 
@@ -870,11 +1194,20 @@ $("auto").addEventListener("click", () => {
 
 });
 
-$("front").addEventListener("click", () => frontTap());
+$("front").addEventListener(
+    "click",
+    () => frontTap()
+);
 
-$("rear").addEventListener("click", () => rearTap());
+$("rear").addEventListener(
+    "click",
+    () => rearTap()
+);
 
-$("reset").addEventListener("click", reset);
+$("reset").addEventListener(
+    "click",
+    reset
+);
 
 $("pause").addEventListener("click", () => {
 
@@ -884,34 +1217,51 @@ $("pause").addEventListener("click", () => {
 
 });
 
-/* CLICKABLE ROBOT BUMPERS */
+
+/* =========================
+   CLICKABLE ROBOT BUMPERS
+========================= */
 
 function hitBumper(event) {
 
     const rect = canvas.getBoundingClientRect();
 
     const x =
-        (event.clientX - rect.left) * W / rect.width - robot.x;
+        (event.clientX - rect.left) *
+        W / rect.width -
+        robot.x;
 
     const y =
-        (event.clientY - rect.top) * H / rect.height - robot.y;
+        (event.clientY - rect.top) *
+        H / rect.height -
+        robot.y;
 
     const localX =
-        x * Math.cos(robot.angle) + y * Math.sin(robot.angle);
+        x * Math.cos(robot.angle) +
+        y * Math.sin(robot.angle);
 
     const localY =
-        -x * Math.sin(robot.angle) + y * Math.cos(robot.angle);
+        -x * Math.sin(robot.angle) +
+        y * Math.cos(robot.angle);
 
     if (
         Math.abs(localY) > 17 ||
         Math.abs(localX) > 30
-    ) return null;
+    ) {
+        return null;
+    }
 
-    if (localX > 12 && !$("front").disabled) {
+    if (
+        localX > 12 &&
+        !$("front").disabled
+    ) {
         return "front";
     }
 
-    if (localX < -12 && !$("rear").disabled) {
+    if (
+        localX < -12 &&
+        !$("rear").disabled
+    ) {
         return "rear";
     }
 
@@ -921,7 +1271,8 @@ function hitBumper(event) {
 
 canvas.addEventListener("pointermove", event => {
 
-    canvas.style.cursor = hitBumper(event) ? "pointer" : "";
+    canvas.style.cursor =
+        hitBumper(event) ? "pointer" : "";
 
 });
 
@@ -929,13 +1280,22 @@ canvas.addEventListener("click", event => {
 
     const hit = hitBumper(event);
 
-    if (hit === "front") frontTap();
+    if (hit === "front") {
 
-    else if (hit === "rear") rearTap();
+        frontTap();
+
+    } else if (hit === "rear") {
+
+        rearTap();
+
+    }
 
 });
 
-/* MAZE ILLUSTRATION */
+
+/* =========================
+   ILLUSTRATION COLOURS
+========================= */
 
 const colors = {
     paper: "#f8f7f4",
@@ -948,6 +1308,11 @@ const colors = {
     muted: "#8a5369"
 };
 
+
+/* =========================
+   DRAWING FUNCTIONS
+========================= */
+
 function polyline(points, color, width, dash = []) {
 
     ctx.beginPath();
@@ -955,11 +1320,14 @@ function polyline(points, color, width, dash = []) {
     ctx.moveTo(...points[0]);
 
     for (const p of points.slice(1)) {
+
         ctx.lineTo(...p);
+
     }
 
     ctx.lineWidth = width;
     ctx.strokeStyle = color;
+
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
@@ -975,7 +1343,13 @@ function rect(x, y, w, h, r, fill, stroke) {
 
     ctx.beginPath();
 
-    ctx.roundRect(x, y, w, h, r);
+    ctx.roundRect(
+        x,
+        y,
+        w,
+        h,
+        r
+    );
 
     ctx.fillStyle = fill;
 
@@ -993,13 +1367,18 @@ function rect(x, y, w, h, r, fill, stroke) {
 }
 
 function text(
-    x, y, value, size = 12,
-    color = colors.muted, align = "left"
+    x,
+    y,
+    value,
+    size = 12,
+    color = colors.muted,
+    align = "left"
 ) {
 
     ctx.fillStyle = color;
 
-    ctx.font = size + 'px "DM Mono", monospace';
+    ctx.font =
+        size + 'px "DM Mono", monospace';
 
     ctx.textAlign = align;
     ctx.textBaseline = "middle";
@@ -1008,25 +1387,40 @@ function text(
 
 }
 
-/* DRAW MAZE AND ROBOT */
+
+/* =========================
+   DRAW MAZE
+========================= */
 
 function draw() {
 
     const sx = canvas.width / W;
     const sy = canvas.height / H;
 
-    ctx.setTransform(sx, 0, 0, sy, 0, 0);
+    ctx.setTransform(
+        sx, 0,
+        0, sy,
+        0, 0
+    );
 
-    ctx.clearRect(0, 0, W, H);
+    ctx.clearRect(
+        0, 0,
+        W, H
+    );
 
     ctx.fillStyle = colors.paper;
 
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(
+        0, 0,
+        W, H
+    );
 
-    /* Background grid */
+
+    // BACKGROUND GRID
 
     ctx.strokeStyle = colors.grid;
-    ctx.lineWidth = .6;
+
+    ctx.lineWidth = 0.6;
 
     for (let x = 25; x < W; x += 25) {
 
@@ -1046,35 +1440,62 @@ function draw() {
 
     }
 
-    /* Draw the tape course */
+
+    // TAPE PATH
 
     for (const e of edges) {
 
-        polyline(e.points, colors.ink, 5);
+        polyline(
+            e.points,
+            colors.ink,
+            5
+        );
 
     }
 
-    /* Explored and return paths */
+
+    // EXPLORED AND RETURNED PATHS
 
     for (const e of edges) {
 
         if (visited.has(e.key)) {
-            polyline(e.points, colors.rose, 3);
+
+            polyline(
+                e.points,
+                colors.rose,
+                3
+            );
+
         }
 
         if (returned.has(e.key)) {
-            polyline(e.points, colors.pink, 4, [8, 5]);
+
+            polyline(
+                e.points,
+                colors.pink,
+                4,
+                [8, 5]
+            );
+
         }
 
     }
 
-    if (edge && distance > 0 && state !== "ST_WAIT_PRESS") {
+
+    // CURRENT SEGMENT
+
+    if (
+        edge &&
+        distance > 0 &&
+        state !== "ST_WAIT_PRESS"
+    ) {
 
         const part = [edge.points[0]];
 
         for (
             let i = 1;
-            i < edge.points.length && edge.lengths[i] < distance;
+            i < edge.points.length &&
+            edge.lengths[i] < distance;
             i++
         ) {
 
@@ -1090,17 +1511,22 @@ function draw() {
 
             part,
 
-            mode === "RETURN" ? colors.pink : colors.rose,
+            mode === "RETURN"
+                ? colors.pink
+                : colors.rose,
 
             4,
 
-            mode === "RETURN" ? [8, 5] : []
+            mode === "RETURN"
+                ? [8, 5]
+                : []
 
         );
 
     }
 
-    /* Dead-end barriers */
+
+    // DEAD-END BARRIERS
 
     for (const n of barriers) {
 
@@ -1113,34 +1539,59 @@ function draw() {
         if (h === 0 || h === 2) {
 
             rect(
-                x - 25, y - 7, 50, 14, 2,
-                "#e7d9dd", "#b99aa5"
+                x - 25,
+                y - 7,
+                50,
+                14,
+                2,
+                "#e7d9dd",
+                "#b99aa5"
             );
 
         } else {
 
             rect(
-                x - 7, y - 25, 14, 50, 2,
-                "#e7d9dd", "#b99aa5"
+                x - 7,
+                y - 25,
+                14,
+                50,
+                2,
+                "#e7d9dd",
+                "#b99aa5"
             );
 
         }
 
         if (n === "X1" || n === "X2") {
 
-            text(x, y - 19, "DEAD END", 10, colors.muted, "center");
+            text(
+                x,
+                y - 19,
+                "DEAD END",
+                10,
+                colors.muted,
+                "center"
+            );
 
         }
 
         if (n === "X3") {
 
-            text(x, y + 20, "DEAD END", 10, colors.muted, "center");
+            text(
+                x,
+                y + 20,
+                "DEAD END",
+                10,
+                colors.muted,
+                "center"
+            );
 
         }
 
     }
 
-    /* Junction markers */
+
+    // JUNCTION MARKERS
 
     for (const [i, n] of [...junctions].entries()) {
 
@@ -1148,35 +1599,83 @@ function draw() {
 
         ctx.beginPath();
 
-        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.arc(
+            x,
+            y,
+            6,
+            0,
+            Math.PI * 2
+        );
 
         ctx.fillStyle = colors.paper;
-
         ctx.fill();
 
         ctx.strokeStyle = colors.pink;
-
         ctx.lineWidth = 1.5;
 
         ctx.stroke();
 
-        text(x + 12, y + 17, "J" + (i + 1), 10);
+        text(
+            x + 12,
+            y + 17,
+            "J" + (i + 1),
+            10
+        );
 
     }
 
-    /* Start and finish markers */
 
-    rect(37, 421, 66, 29, 3, colors.paper, colors.pink);
+    // START LABEL
 
-    text(70, 436, "START", 12, colors.ink, "center");
+    rect(
+        37, 421,
+        66, 29,
+        3,
+        colors.paper,
+        colors.pink
+    );
 
-    rect(44, 65, 96, 29, 3, colors.blush, colors.pink);
+    text(
+        70,
+        436,
+        "START",
+        12,
+        colors.ink,
+        "center"
+    );
 
-    text(92, 80, "FINISH", 12, colors.ink, "center");
 
-    text(26, 26, "TAPE COURSE", 11, colors.muted);
+    // FINISH LABEL
 
-    /* Draw the EEBOT */
+    rect(
+        44, 65,
+        96, 29,
+        3,
+        colors.blush,
+        colors.pink
+    );
+
+    text(
+        92,
+        80,
+        "FINISH",
+        12,
+        colors.ink,
+        "center"
+    );
+
+    text(
+        26,
+        26,
+        "TAPE COURSE",
+        11,
+        colors.muted
+    );
+
+
+    /* =========================
+       DRAW EEBOT
+    ========================= */
 
     ctx.save();
 
@@ -1184,53 +1683,97 @@ function draw() {
 
     ctx.rotate(robot.angle);
 
+
+    // ROBOT BODY
+
     ctx.shadowColor = "rgba(116,53,79,.17)";
     ctx.shadowBlur = 9;
     ctx.shadowOffsetY = 4;
 
-    rect(-19, -12, 38, 24, 5, colors.blush, colors.ink);
+    rect(
+        -19, -12,
+        38, 24,
+        5,
+        colors.blush,
+        colors.ink
+    );
 
     ctx.shadowBlur = 0;
     ctx.shadowOffsetY = 0;
 
-    /* Wheels */
 
-    rect(-11, -17, 19, 6, 2, colors.ink);
-    rect(-11, 11, 19, 6, 2, colors.ink);
-
-    /* Microcontroller and LCD */
-
-    rect(-11, -8, 15, 16, 2, colors.ink);
-
-    rect(-8, -5, 9, 10, 1, colors.paper);
-
-    rect(7, -7, 9, 14, 2, colors.rose);
-
-    /* Front bumper */
+    // WHEELS
 
     rect(
-
-        18, -10, 5, 20, 2,
-
-        clock < frontUntil ? colors.pink : colors.paper,
-
+        -11, -17,
+        19, 6,
+        2,
         colors.ink
-
     );
-
-    /* Rear bumper */
 
     rect(
-
-        -23, -10, 5, 20, 2,
-
-        clock < rearUntil ? colors.pink : colors.paper,
-
+        -11, 11,
+        19, 6,
+        2,
         colors.ink
-
     );
 
-    /* Heading arrow */
+
+    // CIRCUIT BOARD
+
+    rect(
+        -11, -8,
+        15, 16,
+        2,
+        colors.ink
+    );
+
+    rect(
+        -8, -5,
+        9, 10,
+        1,
+        colors.paper
+    );
+
+    rect(
+        7, -7,
+        9, 14,
+        2,
+        colors.rose
+    );
+
+
+    // FRONT BUMPER
+
+    rect(
+        18, -10,
+        5, 20,
+        2,
+
+        clock < frontUntil
+            ? colors.pink
+            : colors.paper,
+
+        colors.ink
+    );
+
+
+    // REAR BUMPER
+
+    rect(
+        -23, -10,
+        5, 20,
+        2,
+
+        clock < rearUntil
+            ? colors.pink
+            : colors.paper,
+
+        colors.ink
+    );
+
+
+    // HEADING INDICATOR
 
     ctx.beginPath();
 
@@ -1248,11 +1791,17 @@ function draw() {
 
 }
 
-/* RESPONSIVE CANVAS */
+
+/* =========================
+   RESPONSIVE CANVAS
+========================= */
 
 function resizeCanvas() {
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
 
     const width = Math.max(
         1,
@@ -1261,15 +1810,23 @@ function resizeCanvas() {
 
     canvas.width = width;
 
-    canvas.height = Math.round(width * H / W);
+    canvas.height = Math.round(
+        width * H / W
+    );
 
     draw();
 
 }
 
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
 
-/* ANIMATION LOOP */
+
+/* =========================
+   SMOOTH ANIMATION LOOP
+========================= */
 
 function frame(now) {
 
@@ -1284,7 +1841,9 @@ function frame(now) {
 
     if (playing) {
 
-        const speed = Number($("speed").value) || 1;
+        const speed = Number(
+            $("speed").value
+        ) || 1;
 
         if (motion) {
 
@@ -1292,10 +1851,42 @@ function frame(now) {
 
             current.elapsed += dt * speed;
 
-            const t = clamp(
-                current.elapsed / current.duration,
+            current.realElapsed += dt;
+
+            const movementProgress = clamp(
+
+                current.elapsed /
+                current.duration,
+
                 0,
                 1
+
+            );
+
+            const pacingProgress = current.minDuration
+
+                ? clamp(
+
+                    current.realElapsed /
+                    current.minDuration,
+
+                    0,
+                    1
+
+                )
+
+                : 1;
+
+
+            // Stretch the actual movement rather than
+            // pausing after every completed movement.
+
+            const t = Math.min(
+
+                movementProgress,
+
+                pacingProgress
+
             );
 
             current.update(t);
@@ -1313,6 +1904,9 @@ function frame(now) {
         }
 
     }
+
+
+    // BUMPER INDICATORS
 
     $("front-light").classList.toggle(
         "on",
@@ -1332,7 +1926,10 @@ function frame(now) {
 
 }
 
-/* INITIALIZE */
+
+/* =========================
+   INITIALIZE DEMONSTRATION
+========================= */
 
 reset();
 
