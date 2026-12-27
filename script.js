@@ -325,7 +325,7 @@ function activateProject(index) {
 
         document.querySelectorAll(
 
-            ".section-heading, .skill-card, .about-copy, .portrait, .contact-block"
+            ".section-heading, .skill-card, .about-copy, .portrait, .contact-block, .about-portrait, .about-intro, .recognition-item, .experience-entry"
 
         ).forEach(element => {
 
