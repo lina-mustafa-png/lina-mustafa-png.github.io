@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EEBOT Source Code | Lina Mustafa</title>
+  <meta name="description" content="Explore the EEBOT HCS12 assembly firmware.">
+
+  <link rel="icon" href="../../../images/favicon.png">
+  <link rel="stylesheet" href="../demo/demo.css">
+
+  <style>
+    .source-page {
+      padding-bottom: 55px;
+    }
+
+    .source-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .source-actions a {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--paper);
+    }
+
+    .source-actions .primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .source-actions a:hover {
+      border-color: var(--pink);
+    }
+
+    .source-layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .routines,
+    .editor {
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .routines {
+      padding: 20px;
+    }
+
+    .routines h2 {
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .routines button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .routines small {
+      display: block;
+      font: 11px/1.5 var(--mono);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      margin-top: 3px;
+    }
+
+    .editor {
+      min-width: 0;
+    }
+
+    .editor-top,
+    .find,
+    .editor-foot {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 18px;
+    }
+
+    .editor-top {
+      justify-content: space-between;
+      background: var(--soft);
+    }
+
+    .editor-top,
+    .find {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .file-label strong {
+      font: 15px var(--mono);
+    }
+
+    #file-status,
+    #search-status,
+    #copy-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .editor button {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .find label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .find input {
+      min-width: 100px;
+      flex: 1;
+      max-width: 340px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font: 13px var(--sans);
+    }
+
+    .find input:focus-visible {
+      outline: 2px solid var(--pink);
+      outline-offset: 2px;
+    }
+
+    .code-scroll {
+      margin: 0;
+      padding: 16px 0;
+      overflow: auto;
+      height: 65vh;
+      min-height: 320px;
+      background: var(--paper);
+      font: 13px/1.7 var(--mono);
+      tab-size: 4;
+    }
+
+    .code-scroll code {
+      display: block;
+      min-width: 100%;
+      width: max-content;
+      font: inherit;
+      counter-reset: line;
+    }
+
+    .code-line {
+      display: block;
+      position: relative;
+      min-height: 1.7em;
+      padding: 0 22px 0 5.3em;
+      white-space: pre;
+    }
+
+    .code-line::before {
+      content: attr(data-line);
+      position: absolute;
+      left: 0;
+      width: 4.3em;
+      text-align: right;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .comment {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .literal {
+      color: #b74c70;
+    }
+
+    .label-token {
+      color: #8b2c51;
+      font-weight: 700;
+    }
+
+    .code-line.match {
+      background: var(--soft);
+    }
+
+    .code-line.active {
+      background: var(--blush);
+    }
+
+    .editor-foot {
+      border-top: 1px solid var(--line);
+      justify-content: space-between;
+    }
+
+    .editor-foot a,
+    .source-note a {
+      color: var(--pink);
+      text-decoration: underline;
+    }
+
+    .source-note,
+    .local-fallback {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .source-note {
+      margin-top: 18px;
+    }
+
+    .local-fallback {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .local-fallback input {
+      display: block;
+      margin-top: 10px;
+      max-width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .source-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .routines {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+      }
+
+      .routines h2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .routines {
+        padding: 14px;
+        gap: 0 12px;
+      }
+
+      .editor-top,
+      .find,
+      .editor-foot {
+        padding: 10px;
+      }
+
+      .find label {
+        flex-basis: 100%;
+      }
+
+      .code-scroll {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="../../../index.html">
+        <span>LM<span>.</span></span>
+        <strong>Lina Mustafa</strong>
+      </a>
+
+      <a class="back" href="../../../index.html#projects">
+        ← Back to portfolio
+      </a>
+    </div>
+  </header>
+
+  <main class="shell source-page">
+
+    <!-- Introduction -->
+
+    <section class="intro">
+      <p class="eyebrow">
+        Embedded systems / HCS12 assembly
+      </p>
+
+      <h1>EEBOT <em>source code.</em></h1>
+
+      <p class="lead">
+        Explore the original firmware for the robot's finite-state
+        machine, sensor acquisition, motor control and maze navigation.
+      </p>
+
+      <div class="source-actions">
+        <a class="primary" href="../demo/index.html">
+          Interactive demo ↗
+        </a>
+
+        <a href="main.asm" download="main.asm">
+          Download main.asm ↓
+        </a>
+      </div>
+    </section>
+
+    <div class="source-layout">
+
+      <!-- Routine Navigation -->
+
+      <nav class="routines" aria-label="Jump to a routine">
+
+        <h2>Explore the code</h2>
+
+        <button disabled data-routine="; 1. EQUATES">
+          Calibration constants
+          <small>EF_LOW / TAPE_THRESH</small>
+        </button>
+
+        <button disabled data-routine="Entry">
+          Initialization
+          <small>Entry / _Startup</small>
+        </button>
+
+        <button disabled data-routine="NAV_STATE_MACHINE">
+          State machine
+          <small>NAV_STATE_MACHINE</small>
+        </button>
+
+        <button disabled data-routine="FSM_TRACK">
+          Line tracking
+          <small>FSM_TRACK</small>
+        </button>
+
+        <button disabled data-routine="CHECK_BUMPERS">
+          Bumper handling
+          <small>CHECK_BUMPERS</small>
+        </button>
+
+        <button disabled data-routine="DECIDE_EXIT">
+          Junction &amp; route memory
+          <small>DECIDE_EXIT</small>
+        </button>
+
+        <button disabled data-routine="STEER_ON_LINE">
+          Line steering
+          <small>STEER_ON_LINE</small>
+        </button>
+
+        <button disabled data-routine="READ_SENSORS">
+          Sensor acquisition
+          <small>READ_SENSORS</small>
+        </button>
+
+        <button disabled data-routine="DISPLAY_STATUS">
+          LCD status
+          <small>DISPLAY_STATUS</small>
+        </button>
+
+        <button disabled data-routine="ENABLE_TOF">
+          Timer interrupts
+          <small>ENABLE_TOF</small>
+        </button>
+
+      </nav>
+
+      <!-- Source Code Editor -->
+
+      <section class="editor" aria-label="Assembly source code">
+
+        <div class="editor-top">
+
+          <div class="file-label">
+            <strong>main.asm</strong>
+
+            <span id="file-status" role="status">
+              Loading firmware...
+            </span>
+          </div>
+
+          <button id="copy-source" disabled>
+            Copy code
+          </button>
+
+        </div>
+
+        <!-- Search Bar -->
+
+        <div class="find">
+
+          <label for="find-code">Find in code</label>
+
+          <input
+            type="search"
+            id="find-code"
+            placeholder="e.g. CHECK_BUMPERS"
+            disabled
+          >
+
+          <button
+            id="prev-match"
+            disabled
+            aria-label="Previous match"
+          >
+            ↑
+          </button>
+
+          <button
+            id="next-match"
+            disabled
+            aria-label="Next match"
+          >
+            ↓
+          </button>
+
+          <span id="search-status" role="status"></span>
+
+        </div>
+
+        <!-- Local File Fallback -->
+
+        <div class="local-fallback" id="local-fallback" hidden>
+
+          <p>
+            Choose your main.asm file to view it,
+            or open this website using Live Server.
+          </p>
+
+          <input
+            id="local-file"
+            type="file"
+            accept=".asm,text/plain"
+            aria-label="Choose assembly file"
+          >
+
+        </div>
+
+        <!-- Assembly Code Display -->
+
+        <pre class="code-scroll" id="code-scroll" tabindex="0"><code id="source-code"></code></pre>
+
+        <div class="editor-foot">
+
+          <span id="copy-status" role="status">
+            HCS12 Assembly
+          </span>
+
+          <a href="derivative.inc" download="derivative.inc">
+            Download derivative.inc ↓
+          </a>
+
+        </div>
+
+      </section>
+    </div>
+
+    <p class="source-note">
+      This is the original assembly firmware. The
+      <a href="../demo/index.html">interactive demo</a>
+      is a browser-based illustration of the navigation logic,
+      not a hardware emulator.
+    </p>
+
+  </main>
+
+  <!-- Footer -->
+
+  <footer>
+    <div class="shell footer">
+      <span>Lina Mustafa · EEBOT Maze Navigation</span>
+
+      <a href="../../../index.html#projects">
+        Back to selected work ↑
+      </a>
+    </div>
+  </footer>
+
+  <script>
+
+    const $ = id => document.getElementById(id);
+
+    const viewer = $('source-code');
+    const scroll = $('code-scroll');
+    const search = $('find-code');
+
+    const routineButtons = [
+      ...document.querySelectorAll('[data-routine]')
+    ];
+
+    let original = '';
+    let lines = [];
+    let rows = [];
+    let matches = [];
+    let current = -1;
+    let active = null;
+
+
+    // SYNTAX HIGHLIGHTING
+
+    function token(parent, value, className) {
+
+      const span = document.createElement('span');
+
+      span.className = className;
+      span.textContent = value;
+
+      parent.append(span);
+
+    }
+
+
+    // RENDER ASSEMBLY SOURCE CODE
+
+    function renderSource(source) {
+
+      if (
+        !source.trim() ||
+        /^\s*(<!doctype|<html)/i.test(source)
+      ) {
+        throw new Error('Invalid assembly file');
+      }
+
+      original = source;
+
+      lines = source
+        .replace(/\r\n?/g, '\n')
+        .replace(/\n$/, '')
+        .split('\n');
+
+      viewer.replaceChildren();
+
+      active = null;
+      matches = [];
+      current = -1;
+
+      const fragment = document.createDocumentFragment();
+
+      rows = lines.map((line, i) => {
+
+        const row = document.createElement('span');
+
+        row.className = 'code-line';
+        row.id = 'L' + (i + 1);
+        row.dataset.line = i + 1;
+
+
+        // Separate comments from instructions
+
+        const commentIndex = line.indexOf(';');
+
+        let instruction = commentIndex < 0
+          ? line
+          : line.slice(0, commentIndex);
+
+
+        // Highlight assembly labels
+
+        const label = instruction.match(
+          /^[A-Za-z_][\w]*:?/
+        );
+
+        if (label) {
+
+          token(row, label[0], 'label-token');
+
+          instruction = instruction.slice(
+            label[0].length
+          );
+
+        }
+
+
+        // Highlight hexadecimal and binary constants
+
+        const parts = instruction.split(
+          /(\$[0-9A-Fa-f]+|%[01]+)/g
+        );
+
+        parts.forEach((part, j) => {
+
+          if (j % 2) {
+            token(row, part, 'literal');
+          } else {
+            row.append(
+              document.createTextNode(part)
+            );
+          }
+
+        });
+
+
+        // Highlight comments
+
+        if (commentIndex >= 0) {
+
+          token(
+            row,
+            line.slice(commentIndex),
+            'comment'
+          );
+
+        }
+
+        fragment.append(row);
+
+        return row;
+
+      });
+
+      viewer.append(fragment);
+
+      $('file-status').textContent =
+        lines.length + ' lines · HCS12';
+
+      $('local-fallback').hidden = true;
+
+      $('copy-source').disabled = false;
+
+      search.disabled = false;
+      search.value = '';
+
+      $('copy-status').textContent = 'HCS12 Assembly';
+
+      scroll.scrollTop = 0;
+
+      updateSearch();
+
+
+      // Connect sidebar buttons to actual routines
+
+      routineButtons.forEach(button => {
+
+        const name = button.dataset.routine;
+
+        const index = lines.findIndex(line => {
+
+          if (name.startsWith(';')) {
+            return line.trim().startsWith(name);
+          }
+
+          return line.match(
+            /^[A-Za-z_][\w]*/
+          )?.[0] === name;
+
+        });
+
+        button.disabled = index < 0;
+
+        button.onclick = () => showLine(index);
+
+      });
+
+    }
+
+
+    // JUMP TO A SPECIFIC LINE
+
+    function showLine(index) {
+
+      if (!rows[index]) return;
+
+      if (active) {
+        active.classList.remove('active');
+      }
+
+      active = rows[index];
+
+      active.classList.add('active');
+
+      scroll.scrollTop +=
+        active.getBoundingClientRect().top -
+        scroll.getBoundingClientRect().top -
+        35;
+
+    }
+
+
+    // SEARCH THE SOURCE CODE
+
+    function updateSearch() {
+
+      matches.forEach(i => {
+        rows[i]?.classList.remove('match');
+      });
+
+      if (active) {
+        active.classList.remove('active');
+      }
+
+      active = null;
+      matches = [];
+      current = -1;
+
+      const query = search.value.trim().toLowerCase();
+
+      if (query) {
+
+        lines.forEach((line, i) => {
+
+          if (line.toLowerCase().includes(query)) {
+
+            matches.push(i);
+            rows[i].classList.add('match');
+
+          }
+
+        });
+
+      }
+
+      $('prev-match').disabled = matches.length === 0;
+      $('next-match').disabled = matches.length === 0;
+
+      $('search-status').textContent =
+        query ? 'No matches' : '';
+
+      if (matches.length) {
+        moveMatch(1);
+      }
+
+    }
+
+
+    // NAVIGATE SEARCH RESULTS
+
+    function moveMatch(direction) {
+
+      if (!matches.length) return;
+
+      current =
+        (current + direction + matches.length)
+        % matches.length;
+
+      showLine(matches[current]);
+
+      $('search-status').textContent =
+        (current + 1) + ' of ' + matches.length;
+
+    }
+
+    search.addEventListener('input', updateSearch);
+
+    $('prev-match').onclick = () => moveMatch(-1);
+
+    $('next-match').onclick = () => moveMatch(1);
+
+    search.addEventListener('keydown', event => {
+
+      if (event.key === 'Enter') {
+
+        event.preventDefault();
+
+        moveMatch(event.shiftKey ? -1 : 1);
+
+      }
+
+    });
+
+
+    // COPY THE ORIGINAL ASSEMBLY CODE
+
+    $('copy-source').onclick = async () => {
+
+      try {
+
+        if (!navigator.clipboard) {
+          throw new Error('Clipboard unavailable');
+        }
+
+        await navigator.clipboard.writeText(original);
+
+        $('copy-status').textContent = 'Code copied!';
+
+      } catch {
+
+        $('copy-status').textContent =
+          'Copy unavailable. Use Download main.asm instead.';
+
+      }
+
+    };
+
+
+    // LOAD THE ORIGINAL MAIN.ASM FILE
+
+    async function loadSource() {
+
+      try {
+
+        if (location.protocol === 'file:') {
+          throw new Error('Local file');
+        }
+
+        const response = await fetch('main.asm');
+
+        if (!response.ok) {
+          throw new Error('Source not found');
+        }
+
+        renderSource(await response.text());
+
+      } catch {
+
+        $('file-status').textContent =
+          'Source could not load automatically';
+
+        $('local-fallback').hidden = false;
+
+      }
+
+    }
+
+
+    // FALLBACK FOR LOCAL FILES
+
+    $('local-file').addEventListener(
+      'change',
+      async event => {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        try {
+
+          renderSource(await file.text());
+
+        } catch {
+
+          $('file-status').textContent =
+            'Could not read that file';
+
+        }
+
+      }
+    );
+
+
+    // INITIALIZE THE PAGE
+
+    loadSource();
+
+  </script>
+
+</body>
+</html>

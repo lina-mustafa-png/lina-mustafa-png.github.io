@@ -1,329 +1,352 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Lina Mustafa | Software Engineering Portfolio</title>
+
+    <meta name="description" content="Lina Mustafa, Computer Engineering student specializing in Software Engineering.">
+
+    <meta name="theme-color" content="#f8f7f4">
 
     <link rel="icon" href="images/favicon.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
-<body>
+<body class="home-page" id="top">
 
-    <!-- Navigation -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- NAVIGATION -->
     <header class="site-header" id="menu">
+
+        <div class="scroll-progress" aria-hidden="true"></div>
+
         <div class="container nav-inner">
 
-            <a class="brand" href="index.html">
+            <a class="brand" href="index.html" aria-label="Lina Mustafa home">
                 <span class="monogram">LM<span>.</span></span>
                 <span class="brand-name">Lina Mustafa</span>
             </a>
 
             <nav aria-label="Main navigation">
-                <a href="#projects">Work</a>
-                <a href="#skills">Skills</a>
-                <a href="#about">About</a>
-                <a class="nav-contact" href="#contact">Contact ↗</a>
+                <a href="index.html#projects">Work</a>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact ↗</a>
             </nav>
 
         </div>
+
     </header>
 
-    <main>
+    <main id="main">
 
-        <!-- Introduction -->
-        <section class="container hero">
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-title">
 
-            <div class="hero-main">
+            <div class="container hero-inner">
 
-                <p class="eyebrow">
-                    Computer Engineering
-                    <span class="eyebrow-divider"></span>
-                    Software Engineering
-                </p>
+                <div class="hero-top">
 
-                <h1 class="animated-name">
-                  <span class="name-mask">
-                    <span>Lina</span>
-                  </span>
-                  <span class="name-mask">
-                    <em>Mustafa.</em>
-                  </span>
-                </h1>
+                    <p>
+                        Computer Engineering
+                        <span>/</span>
+                        Software Engineering
+                    </p>
 
-                <p class="hero-lead">
-                    Building thoughtful software and practical engineering solutions.
-                </p>
+                    <span class="code-mark" aria-hidden="true">&lt;/&gt;</span>
 
-                <div class="hero-actions">
-                    <a class="button button-primary" href="#projects">
-                        Explore my work ↘
-                    </a>
+                </div>
 
-                    <a class="button button-outline" href="#contact">
-                        Get in touch ↗
-                    </a>
+                <div class="name-panel">
+
+                  <canvas
+                    id="hero-ribbon"
+                    class="hero-ribbon"
+                    aria-hidden="true">
+                  </canvas>
+
+                  <h1 id="hero-title">
+
+                    <span class="name-word first-name">
+                      Lina
+                    </span>
+
+                    <span class="name-word last-name">
+                      <em>Mustafa.</em>
+                    </span>
+
+                  </h1>
+
+                  <div class="ribbon-equation">
+
+                    <span class="equation-label">
+                      Sine-wave centreline
+                    </span>
+
+                    <span class="equation-formula">
+                      y(u,t) = y₀(u) + A sin(ku + ωt + φ)
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <div class="hero-bottom">
+
+                    <div class="hero-intro">
+
+                        <h2>Software engineering <em>portfolio.</em></h2>
+
+                        <p>
+                            Software-focused Computer Engineering student at
+                            Toronto Metropolitan University.
+                        </p>
+
+                    </div>
+
+                    <div class="hero-actions">
+
+                        <a class="explore-link" href="#projects">
+                            Explore my work
+                            <span aria-hidden="true">↓</span>
+                        </a>
+
+                        <div class="hero-social">
+
+                            <a href="https://github.com/lina-mustafa-png/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                GitHub ↗
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/lina-mustafa-66b75539a/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                LinkedIn ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
-
-            <aside class="hero-side">
-
-                <div class="hero-meta">
-                    <span class="meta-label">Education</span>
-                    <strong>Toronto Metropolitan University</strong>
-                    <span>
-                        Computer Engineering<br>
-                        Software Engineering Option
-                    </span>
-                </div>
-
-                <div class="hero-meta">
-                    <span class="meta-label">Based in</span>
-                    <strong>Toronto, Canada</strong>
-                </div>
-
-                <div class="hero-social">
-                    <a href="https://github.com/lina-mustafa-png/"
-                       target="_blank" rel="noopener noreferrer">
-                        GitHub ↗
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/lina-mustafa-66b75539a/"
-                       target="_blank" rel="noopener noreferrer">
-                        LinkedIn ↗
-                    </a>
-                </div>
-
-            </aside>
 
         </section>
 
-
-<!-- Moving Engineering Disciplines -->
-<div class="motion-strip">
-
-    <div class="ticker-window">
-
-        <div class="ticker-track">
-
-            <div class="ticker-group">
-                <span>Software Engineering</span>
-                <span class="ticker-star">✳</span>
-                <span>Web Development</span>
-                <span class="ticker-star">✳</span>
-                <span>Database Systems</span>
-                <span class="ticker-star">✳</span>
-                <span>Embedded Systems</span>
-                <span class="ticker-star">✳</span>
-            </div>
-
-            <div class="ticker-group" aria-hidden="true">
-                <span>Software Engineering</span>
-                <span class="ticker-star">✳</span>
-                <span>Web Development</span>
-                <span class="ticker-star">✳</span>
-                <span>Database Systems</span>
-                <span class="ticker-star">✳</span>
-                <span>Embedded Systems</span>
-                <span class="ticker-star">✳</span>
-            </div>
-
-        </div>
-
-    </div>
-
-    <button class="ticker-toggle"
-            type="button"
-            aria-label="Pause moving text">
-        Ⅱ
-    </button>
-
-</div>
-
-
-        <!-- Projects -->
+        <!-- SELECTED WORK -->
         <section class="work-section" id="projects">
 
             <div class="container">
 
                 <div class="section-heading">
                     <h2>Selected <em>work.</em></h2>
-                    <p>Projects across software development and engineering.</p>
+                    <p>Software development and engineering projects.</p>
                 </div>
 
-                <div class="project-grid">
+                <div class="work-layout">
 
-                    <!-- Shipping Calculator -->
-                    <article class="project-card">
+                    <div class="project-grid">
 
-                        <a class="project-preview"
-                           href="projects/shipping-calculator/demo/index.html">
+                        <!-- PROJECT 1 -->
+                        <article class="project-card" id="shipping">
 
-                            <img src="images/shipping-preview.png"
-                                 alt="Shipping calculator interface"
-                                 loading="lazy">
+                            <a class="project-preview"
+                               href="projects/shipping-calculator/demo/index.html">
 
-                            <span class="preview-arrow">↗</span>
-                        </a>
+                                <img src="images/shipping-preview.png"
+                                     alt="Shipping calculator interface"
+                                     loading="lazy">
 
-                        <div class="project-content">
+                                <span class="preview-arrow">↗</span>
 
-                            <p class="category">Software Development</p>
+                            </a>
 
-                            <h3>Shipping Cost Calculator</h3>
+                            <div class="project-content">
+
+                                <p class="category">Software development</p>
+
+                                <h3>Shipping Cost Calculator</h3>
+
+                                <p class="project-description">
+                                    An interactive parcel delivery calculator
+                                    built around inheritance, method overriding
+                                    and class specialization.
+                                </p>
+
+                                <ul class="tags">
+                                    <li>Java</li>
+                                    <li>JavaScript</li>
+                                    <li>HTML / CSS</li>
+                                    <li>OOP</li>
+                                </ul>
+
+                                <div class="project-links">
+
+                                    <a class="project-primary"
+                                       href="projects/shipping-calculator/demo/index.html">
+                                        Live demo ↗
+                                    </a>
+
+                                    <a href="projects/shipping-calculator/java-code/project-files.html">
+                                        Code ↗
+                                    </a>
+
+                                    <a href="https://github.com/lina-mustafa-png/shipping-calculator-demo/"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        GitHub ↗
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <!-- PROJECT 2 -->
+                        <article class="project-card" id="tourism">
+
+                          <a class="project-preview"
+                              href="projects/tourism/demo/index.html"
+                              aria-label="Interactive Tourism Agency Booking System demo">
+
+                            <img
+                              src="images/tourism-preview.png"
+                              alt="Preview illustration of the Tourism Agency SQL report dashboard"
+                              loading="lazy"
+                            >
+
+                            <span class="preview-arrow" aria-hidden="true">↗</span>
+
+                          </a>
+
+                          <div class="project-content">
+
+                            <p class="category">Database systems</p>
+
+                            <h3>Tourism Agency Booking System</h3>
 
                             <p class="project-description">
-                                An interactive parcel delivery calculator
-                                built around inheritance, method overriding
-                                and class specialization.
+                              A relational database application using Oracle SQL
+                              and Python to manage tours, customers, bookings and
+                              payments, with five advanced SQL reports and payment
+                              validation triggers.
                             </p>
 
-                            <ul class="tags">
-                                <li>Java</li>
-                                <li>JavaScript</li>
-                                <li>HTML / CSS</li>
-                                <li>OOP</li>
+                            <ul class="tags" aria-label="Technologies">
+                              <li>Oracle SQL</li>
+                              <li>Python</li>
+                              <li>Tkinter</li>
+                              <li>Database Design</li>
+                              <li>PL/SQL</li>
                             </ul>
 
                             <div class="project-links">
-                                <a class="project-primary"
-                                   href="projects/shipping-calculator/demo/index.html">
-                                    Live demo ↗
-                                </a>
 
-                                <a href="projects/shipping-calculator/java-code/project-files.html">
-                                    Code ↗
-                                </a>
+                              <a class="project-primary"
+                                  href="projects/tourism/demo/index.html">
+                                  Interactive demo <span aria-hidden="true">↗</span>
+                              </a>
 
-                                <a href="https://github.com/lina-mustafa-png/shipping-calculator-demo/"
-                                   target="_blank" rel="noopener noreferrer">
-                                    GitHub ↗
-                                </a>
-                            </div>
+                              <a href="projects/tourism/source/index.html">
+                                View source code <span aria-hidden="true">↗</span>
+                              </a>
 
                         </div>
-                    </article>
 
-                    <!-- Bookstore Management System -->
-                    <article class="project-card">
+                  </div>
 
-                        <a class="project-preview"
-                           href="projects/bookstore/demo/index.html">
+                </article>
 
-                            <img src="images/bookstore-preview.png"
-                                 alt="Bookstore management interface"
-                                 loading="lazy">
+                        <!-- PROJECT 3 -->
+                        <article class="project-card" id="eebot">
 
-                            <span class="preview-arrow">↗</span>
-                        </a>
+                            <a class="project-preview"
+                                href="projects/eebot/demo/index.html">
 
-                        <div class="project-content">
+                                <img src="images/eebot-preview.png"
+                                      alt="EEBOT maze navigation simulator"
+                                      loading="lazy">
 
-                            <p class="category">Software Development</p>
+                                <span class="preview-arrow" aria-hidden="true">↗</span>
 
-                            <h3>Bookstore Management System</h3>
+                            </a>
 
-                            <p class="project-description">
-                                A Java application for managing inventory,
-                                customer purchases, loyalty rewards and
-                                Silver and Gold membership states.
-                            </p>
+                            <div class="project-content">
 
-                            <ul class="tags">
-                                <li>Java</li>
-                                <li>Swing</li>
-                                <li>State Pattern</li>
-                                <li>File I/O</li>
-                            </ul>
+                                <p class="category">Embedded systems</p>
 
-                            <div class="project-links">
-                                <a class="project-primary"
-                                   href="projects/bookstore/demo/index.html">
-                                    Live demo ↗
-                                </a>
+                                <h3>EEBOT Maze Navigation</h3>
 
-                                <a href="projects/bookstore/java-code/project-files.html">
-                                    Code ↗
-                                </a>
+                                <p class="project-description">
+                                    An autonomous line-following robot programmed in
+                                    HCS12 assembly to detect intersections, recover
+                                    from dead ends and navigate a stored return path
+                                    using sensor feedback and a finite-state machine.
+                                </p>
 
-                                <a href="https://github.com/lina-mustafa-png/bookstore-demo/"
-                                   target="_blank" rel="noopener noreferrer">
-                                    GitHub ↗
-                                </a>
+                                <ul class="tags">
+                                    <li>HCS12 Assembly</li>
+                                    <li>Finite-State Machine</li>
+                                    <li>Sensor Feedback</li>
+                                    <li>Microcontrollers</li>
+                                </ul>
+
+                                <div class="project-links">
+
+                                    <a class="project-primary"
+                                        href="projects/eebot/demo/index.html">
+                                          Interactive demo ↗
+                                    </a>
+
+                                    <a href="projects/eebot/source/index.html">
+                                        View source code ↗
+                                    </a>
+
+                                </div>
+
                             </div>
 
-                        </div>
-                    </article>
+                </article>
 
-                    <!-- MOSFET Amplifier -->
-                    <article class="project-card">
 
-                        <a class="project-preview"
-                           href="projects/mosfet-amplifier/schematic.html">
+                    </div>
 
-                            <img src="images/mosfet-preview.png"
-                                 alt="Multi-stage MOSFET amplifier schematic"
-                                 loading="lazy">
-
-                            <span class="preview-arrow">↗</span>
-                        </a>
-
-                        <div class="project-content">
-
-                            <p class="category">Hardware Design</p>
-
-                            <h3>Multi-Stage MOSFET Amplifier</h3>
-
-                            <p class="project-description">
-                                A multi-stage amplifier designed and
-                                simulated in KiCad, exploring transistor
-                                biasing, coupling and frequency response.
-                            </p>
-
-                            <ul class="tags">
-                                <li>KiCad</li>
-                                <li>Analog Circuits</li>
-                                <li>SPICE</li>
-                            </ul>
-
-                            <div class="project-links">
-                                <a class="project-primary"
-                                   href="projects/mosfet-amplifier/schematic.html">
-                                    View schematic ↗
-                                </a>
-
-                                <a href="https://github.com/lina-mustafa-png/Multi-Stage-MOSFET-Amplifier"
-                                   target="_blank" rel="noopener noreferrer">
-                                    GitHub ↗
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
+                      <a class="work-stage"
+                          href="projects/shipping-calculator/demo/index.html"
+                          aria-label="Open Shipping Cost Calculator demo">
+                      </a>
                 </div>
+
             </div>
 
         </section>
 
-        <!-- Skills -->
+        <!-- SKILLS -->
         <section class="container section" id="skills">
 
             <div class="section-heading">
+
                 <h2>Technical <em>toolkit.</em></h2>
+
                 <a class="text-link" href="skills.html">
                     View all skills ↗
                 </a>
+
             </div>
 
             <div class="skills-grid">
 
                 <article class="skill-card">
-                    <h3>Programming Languages</h3>
+
+                    <h3>Programming languages</h3>
 
                     <ul class="tags">
                         <li>Java</li>
@@ -333,34 +356,40 @@
                         <li>JavaScript</li>
                         <li>SQL</li>
                     </ul>
+
                 </article>
 
                 <article class="skill-card">
-                    <h3>Web Development</h3>
+
+                    <h3>Web development</h3>
 
                     <ul class="tags">
                         <li>HTML</li>
                         <li>CSS</li>
-                        <li>Responsive Design</li>
-                        <li>DOM Manipulation</li>
+                        <li>Responsive design</li>
+                        <li>DOM manipulation</li>
                         <li>GitHub Pages</li>
                     </ul>
+
                 </article>
 
                 <article class="skill-card">
-                    <h3>Software Development</h3>
+
+                    <h3>Software development</h3>
 
                     <ul class="tags">
-                        <li>OOP</li>
-                        <li>Data Structures</li>
-                        <li>Design Patterns</li>
+                        <li>Object-oriented programming</li>
+                        <li>Data structures</li>
+                        <li>Design patterns</li>
                         <li>File I/O</li>
                         <li>Debugging</li>
                     </ul>
+
                 </article>
 
                 <article class="skill-card">
-                    <h3>Tools &amp; Technologies</h3>
+
+                    <h3>Tools &amp; technologies</h3>
 
                     <ul class="tags">
                         <li>Git</li>
@@ -370,13 +399,14 @@
                         <li>KiCad</li>
                         <li>Quartus</li>
                     </ul>
+
                 </article>
 
             </div>
 
         </section>
 
-        <!-- About Me -->
+        <!-- ABOUT -->
         <section class="about-section" id="about">
 
             <div class="container">
@@ -384,9 +414,11 @@
                 <div class="about-layout">
 
                     <figure class="portrait">
+
                         <img src="images/IMG_6720.JPG"
                              alt="Portrait of Lina Mustafa"
                              loading="lazy">
+
                     </figure>
 
                     <div class="about-copy">
@@ -402,10 +434,9 @@
                         </p>
 
                         <p>
-                            Outside of engineering, I'm a first-degree
-                            black belt in Taekwondo and a travel enthusiast.
-                            Exploring different cultures inspires my
-                            creativity and adaptability.
+                            Outside of engineering, I enjoy traveling and
+                            practicing Taekwondo, in which I hold a
+                            first-degree black belt.
                         </p>
 
                         <div class="about-facts">
@@ -421,44 +452,47 @@
 
         </section>
 
-        <!-- Contact -->
+        <!-- CONTACT -->
         <section class="container contact-section" id="contact">
 
             <div class="contact-block">
 
                 <div>
+
                     <h2>Let's <em>connect.</em></h2>
 
                     <p>
                         I'm always happy to hear about new opportunities,
-                        projects and ideas.
+                        projects, and ideas.
                     </p>
 
-                    <a class="email-link"
-                       href="mailto:lina9.mustafa90@gmail.com">
+                    <a class="email-link" href="mailto:lina9.mustafa90@gmail.com">
                         lina9.mustafa90@gmail.com ↗
                     </a>
+
                 </div>
 
                 <div class="contact-links">
 
                     <a href="https://www.linkedin.com/in/lina-mustafa-66b75539a/"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         LinkedIn <span>↗</span>
                     </a>
 
                     <a href="https://github.com/lina-mustafa-png/"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         GitHub <span>↗</span>
                     </a>
 
-                    <button type="button" id="copy-email"
+                    <button type="button"
+                            id="copy-email"
                             data-email="lina9.mustafa90@gmail.com">
                         Copy email <span>⎘</span>
                     </button>
 
-                    <span id="copy-status" role="status"
-                          aria-live="polite"></span>
+                    <span id="copy-status" role="status" aria-live="polite"></span>
 
                 </div>
 
@@ -468,18 +502,18 @@
 
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="site-footer">
 
         <div class="container footer-inner">
 
-            <a class="brand" href="#menu">
+            <a class="brand" href="index.html" aria-label="Lina Mustafa home">
                 <span class="monogram">LM<span>.</span></span>
             </a>
 
             <p>Designed &amp; coded by Lina Mustafa</p>
 
-            <a href="#menu">Back to top ↑</a>
+            <a href="#top">Back to top ↑</a>
 
         </div>
 

@@ -1,0 +1,21 @@
+﻿
+Session altered.
+
+=============================================
+PAYMENTS ABOVE AVERAGE
+=============================================
+
+Payment ID Method          Amount
+---------- --------------- ------------
+      7003 Card            $9,996.00
+      7004 Card            $6,598.00
+      7005 Bank Transfer   $6,297.00
+      7013 Bank Transfer   $4,998.00
+      7014 Cash            $4,198.00
+      7001 Card            $3,798.00
+      7011 Bank Transfer   $3,598.00
+
+7 rows selected.
+
+
+

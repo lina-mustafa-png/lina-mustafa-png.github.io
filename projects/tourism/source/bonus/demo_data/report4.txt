@@ -1,0 +1,30 @@
+﻿
+Session altered.
+
+=============================================
+PAYMENT DETAILS BY METHOD
+=============================================
+
+Payment ID Method          Amount       Details
+---------- --------------- ------------ ------------------------------------------------------------------------
+      7001 Card            $3,798.00    Visa ending in 4821
+      7002 Bank Transfer   $1,899.00    TD-20260215-88412
+      7003 Card            $9,996.00    Mastercard ending in 1177
+      7004 Card            $6,598.00    Visa ending in 9034
+      7005 Bank Transfer   $6,297.00    RBC-20260422-10377
+      7006 Cash            $1,298.00    Received by Sarah Lee
+      7007 Card            $2,499.00    Amex ending in 3005
+      7008 Card            $2,499.00    Amex ending in 3005
+      7009 Cash            $500.00      Received by Sarah Lee
+      7010 Card            $1,899.00    Visa ending in 6612
+      7011 Bank Transfer   $3,598.00    CIBC-20260516-55901
+      7012 Card            $2,596.00    Mastercard ending in 2290
+      7013 Bank Transfer   $4,998.00    TD-20260721-90234
+      7014 Cash            $4,198.00    Received by James Wong
+      7015 Card            $1,000.00    Visa ending in 7743
+    990001 Cash            $150.00      Received by Demo Staff
+
+16 rows selected.
+
+
+

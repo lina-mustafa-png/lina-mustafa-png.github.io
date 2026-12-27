@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Tourism Agency Source Code | Lina Mustafa</title>
+
+  <link rel="icon" href="../../../images/favicon.png">
+
+  <link rel="stylesheet" href="../demo/demo.css">
+
+  <script src="source.js" defer></script>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <div class="shell nav">
+
+      <a class="brand" href="../../../index.html">
+
+        <span>LM<span>.</span></span>
+
+        <strong>Lina Mustafa</strong>
+
+      </a>
+
+      <a href="../../../index.html#projects">
+        ← Back to portfolio
+      </a>
+
+    </div>
+
+  </header>
+
+  <main class="shell">
+
+    <!-- Introduction -->
+
+    <section class="intro">
+
+      <p class="eyebrow">Oracle SQL / Python</p>
+
+      <h1>Tourism Agency <em>source code.</em></h1>
+
+      <p class="lead">
+        Explore the original project's database definitions,
+        reports, payment triggers and Python interface.
+        Connection settings and personal sample data have been
+        anonymized for public viewing.
+      </p>
+
+      <div class="actions">
+
+        <a class="button primary" href="../demo/index.html">
+          Interactive demo ↗
+        </a>
+
+        <a class="button" href="tourism-source.zip" download>
+          Download source files ↓
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Source Code Viewer -->
+
+    <div class="source-layout">
+
+      <nav class="source-sidebar" aria-label="Source files">
+
+        <h2>Project files</h2>
+
+        <div id="file-list"></div>
+
+      </nav>
+
+      <section class="source-editor" aria-label="Code viewer">
+
+        <div class="code-top">
+
+          <strong id="filename">
+            create_tables.sql
+          </strong>
+
+          <span id="file-size"></span>
+
+          <a id="download" href="create_tables.sql" download>
+            Download ↓
+          </a>
+
+          <button id="copy" disabled>
+            Copy code
+          </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="source-search">
+
+          <input
+            type="search"
+            id="find"
+            placeholder="Find in file"
+            aria-label="Find in file"
+            disabled
+          >
+
+          <button
+            id="previous"
+            disabled
+            aria-label="Previous match"
+          >
+            ↑
+          </button>
+
+          <button
+            id="next"
+            disabled
+            aria-label="Next match"
+          >
+            ↓
+          </button>
+
+          <span id="matches" role="status"></span>
+
+        </div>
+
+        <div class="source-status" id="fallback" hidden>
+
+          Automatic loading needs GitHub Pages or VS Code Live Server.
+          You can also choose a local file:
+
+          <input
+            type="file"
+            id="local"
+            accept=".sql,.py,.txt,text/plain"
+          >
+
+        </div>
+
+        <pre id="scroll" tabindex="0"><code id="code"></code></pre>
+
+        <p class="source-status" id="status" role="status">
+          Loading source…
+        </p>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+
+    <div class="shell footer">
+
+      <span>Lina Mustafa · Database systems</span>
+
+      <a href="../../../index.html#projects">
+        Back to selected work ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

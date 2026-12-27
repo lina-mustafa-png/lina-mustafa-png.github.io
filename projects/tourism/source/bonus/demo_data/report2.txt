@@ -1,0 +1,31 @@
+﻿
+Session altered.
+
+=============================================
+TOURS AND DESTINATIONS
+=============================================
+
+Tour Name                                                    City                                     Country
+------------------------------------------------------------ ---------------------------------------- ----------------------------------------
+Brazil Coast and Rainforest                                  Manaus                                   Brazil
+Brazil Coast and Rainforest                                  Rio de Janeiro                           Brazil
+Classic Italy                                                Florence                                 Italy
+Classic Italy                                                Rome                                     Italy
+Classic Italy                                                Venice                                   Italy
+Eastern Europe Capitals                                      Vienna                                   Austria
+Eastern Europe Capitals                                      Prague                                   Czech Republic
+Eastern Europe Capitals                                      Budapest                                 Hungary
+Iberian Highlights                                           Lisbon                                   Portugal
+Iberian Highlights                                           Madrid                                   Spain
+Japan Cherry Blossom Trail                                   Kyoto                                    Japan
+Japan Cherry Blossom Trail                                   Tokyo                                    Japan
+Moroccan Desert Adventure                                    Fes                                      Morocco
+Moroccan Desert Adventure                                    Marrakech                                Morocco
+Paris and Loire Valley Escape                                Paris                                    France
+Paris and Loire Valley Escape                                Tours                                    France
+Weekend in Montreal                                          Montreal                                 Canada
+
+17 rows selected.
+
+
+

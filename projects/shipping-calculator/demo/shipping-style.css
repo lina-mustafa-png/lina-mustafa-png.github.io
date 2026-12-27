@@ -1,129 +1,325 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap");
+/* =========================
+   FONTS
+========================= */
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("../../../fonts/DMSans_400Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("../../../fonts/DMSans_700Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../../../fonts/PlayfairDisplay_400Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../../../fonts/PlayfairDisplay_400Regular_Italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "DM Mono";
+    src: url("../../../fonts/DMMono_400Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+
+/* =========================
+   COLOUR PALETTE
+========================= */
+
+:root {
+    --ivory: #f8f7f4;
+    --paper: #fffdfb;
+    --soft: #faeff1;
+    --blush: #ffd7db;
+    --rose: #e18498;
+    --pink: #b74c70;
+    --ink: #74354f;
+    --muted: #8a5369;
+    --line: #e8bfcb;
+
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+    --mono: "DM Mono", monospace;
+}
+
+
+/* =========================
+   GLOBAL STYLES
+========================= */
 
 * {
     box-sizing: border-box;
 }
 
-html, body {
-    width: 100%;
-    min-height: 100%;
-    margin: 0;
+[hidden] {
+    display: none !important;
 }
 
 body {
-    overflow-x: hidden;
-    background: #faf6ec;
-    color: #493b35;
-    font-family: "DM Sans", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--ivory);
+    color: var(--ink);
+
+    font: 15px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, dl, dd {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 button, input, select {
     font: inherit;
+    color: inherit;
 }
 
-.shipping-page {
-    width: min(1180px, 92%);
-    min-height: 100dvh;
-    margin: 0 auto;
-    padding: clamp(5rem, 9vh, 7rem) 0 4rem;
+button {
+    cursor: pointer;
 }
 
-.page-intro {
-    max-width: 780px;
-    margin: 0 auto 2.5rem;
-    text-align: center;
+:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
 }
 
-.project-label {
-    display: inline-block;
-    margin-bottom: 0.6rem;
-    color: #a55364;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+.shell {
+    width: min(1440px, calc(100% - 80px));
+    margin-inline: auto;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    min-height: 74px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+    font-size: 13px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand > span {
+    font: 36px/1 var(--serif);
+    letter-spacing: -0.09em;
+}
+
+.brand > span > span {
+    color: var(--rose);
+}
+
+#backbtn {
+    border: 0;
+    background: transparent;
+    padding: 8px 0;
+}
+
+#backbtn:hover,
+.footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   PROJECT INTRODUCTION
+========================= */
+
+.intro {
+    padding: 45px 0 30px;
+}
+
+.eyebrow,
+.result-label,
+.currency-label {
+    font: 12px/1.5 var(--mono);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+    color: var(--pink);
 }
 
-.page-intro h1 {
-    margin: 0;
-    color: #493b35;
-    font-family: "DM Serif Display", Georgia, serif;
-    font-size: clamp(3rem, 6vw, 5rem);
-    font-weight: 600;
-    line-height: 1;
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
 }
 
-.page-intro p {
-    margin: 1rem auto 0;
-    color: #75645d;
-    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-    line-height: 1.7;
+h1 {
+    font-size: clamp(44px, 6vw, 90px);
+    margin: 10px 0 18px;
 }
+
+h1 em {
+    color: var(--pink);
+}
+
+.lead {
+    max-width: 850px;
+    font-size: clamp(16px, 1.5vw, 19px);
+    color: var(--muted);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button,
+.calculate-btn,
+.reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+    padding: 10px 16px;
+
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s;
+}
+
+.button {
+    margin-top: 18px;
+}
+
+.button:hover,
+.reset-btn:hover {
+    background: var(--soft);
+    border-color: var(--pink);
+}
+
+
+/* =========================
+   CALCULATOR LAYOUT
+========================= */
 
 .calculator-card {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
-    overflow: hidden;
-    background: #fffdf5;
-    border: 1px solid #d8c7ba;
-    border-radius: 16px;
-    box-shadow: 0 18px 45px #493b3529;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+
+    background: var(--paper);
+    border: 1px solid var(--line);
 }
 
 #shipping-form {
-    padding: clamp(1.5rem, 4vw, 3rem);
+    min-width: 0;
+    padding: clamp(24px, 3vw, 44px);
 }
 
-.form-heading h2, .result-panel h2 {
-    margin: 0;
-    color: #493b35;
-    font-family: "DM Serif Display", Georgia, serif;
-    font-size: 1.8rem;
-    font-weight: 400;
+.form-heading {
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.form-heading h2 {
+    font-size: clamp(28px, 3vw, 36px);
 }
 
 .form-heading p {
-    margin: 0.35rem 0 0;
-    color: #75645d;
-    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 7px;
 }
 
+
+/* =========================
+   FORM FIELDS
+========================= */
+
 .field-grid {
-    margin-top: 2rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 24px 20px;
 }
 
 .form-field {
     min-width: 0;
 }
 
-.form-field label {
+.form-field > label {
     display: block;
-    margin-bottom: 0.5rem;
-    color: #493b35;
-    font-weight: 500;
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    font-weight: 700;
 }
 
-.form-field input, .form-field select {
+select,
+input[type="number"] {
     width: 100%;
-    min-height: 48px;
-    padding: 0.75rem 0.9rem;
-    color: #493b35;
-    background: #ffffff;
-    border: 1px solid #d8c7ba;
-    border-radius: 8px;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
+    min-height: 45px;
+
+    border: 1px solid var(--line);
+    border-radius: 0;
+
+    background: var(--paper);
+    padding: 10px 12px;
+
+    font-size: 14px;
 }
 
-.form-field input:focus, .form-field select:focus {
-    border-color: #a55364;
-    box-shadow: 0 0 0 3px #a5536426;
-}
-
-.form-field select {
+select {
     cursor: pointer;
+}
+
+select:invalid,
+input::placeholder {
+    color: var(--muted);
+}
+
+select:focus,
+input[type="number"]:focus {
+    border-color: var(--pink);
 }
 
 .unit-input {
@@ -131,377 +327,339 @@ button, input, select {
 }
 
 .unit-input input {
-    padding-right: 3rem;
+    padding-right: 62px;
 }
 
 .unit-input span {
     position: absolute;
+    right: 12px;
     top: 50%;
-    right: 0.9rem;
-    color: #75645d;
-    font-size: 0.85rem;
+
     transform: translateY(-50%);
+
+    color: var(--muted);
+    font: 12px var(--mono);
+
     pointer-events: none;
 }
 
-.helper {
-    min-height: 2.5em;
-    margin: 0.45rem 0 0;
-    color: #75645d;
-    font-size: 0.78rem;
-    line-height: 1.4;
+input[type="number"] {
+    appearance: textfield;
 }
 
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.helper {
+    margin-top: 6px;
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   ADDITIONAL OPTIONS
+========================= */
+
 .options {
-    margin-top: 1.5rem;
     display: grid;
-    gap: 0.8rem;
+    gap: 10px;
+    margin-top: 26px;
 }
 
 .checkbox {
-    padding: 1rem;
     display: flex;
     align-items: flex-start;
-    gap: 0.8rem;
-    background: #faf0ed;
-    border: 1px solid #d8c7ba;
-    border-radius: 9px;
+    gap: 12px;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--line);
+    background: var(--soft);
+
     cursor: pointer;
+
+    transition:
+        border-color 0.2s,
+        background 0.2s;
 }
 
-.checkbox[hidden] {
-    display: none;
+.checkbox:hover,
+.checkbox:focus-within {
+    border-color: var(--pink);
+}
+
+.checkbox:has(input:checked) {
+    background: var(--blush);
 }
 
 .checkbox input {
-    width: 18px;
-    height: 18px;
-    margin-top: 0.15rem;
-    accent-color: #a55364;
-    cursor: pointer;
-}
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
 
-.checkbox span {
-    display: grid;
-    gap: 0.2rem;
+    margin: 4px 0 0;
+    accent-color: var(--ink);
 }
 
 .checkbox strong {
-    color: #493b35;
-    font-size: 0.9rem;
+    display: block;
+    font-size: 13px;
 }
 
 .checkbox small {
-    color: #75645d;
-    line-height: 1.4;
+    display: block;
+
+    color: var(--muted);
+    font-size: 12px;
+
+    margin-top: 3px;
 }
 
 .form-message {
-    min-height: 1.5em;
-    margin: 1rem 0 0;
-    color: #a33d48;
-    font-size: 0.88rem;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
 }
+
+.form-message:not(:empty) {
+    margin-top: 14px;
+}
+
+
+/* =========================
+   CALCULATE AND RESET
+========================= */
 
 .form-actions {
-    margin-top: 0.75rem;
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.75rem;
-}
 
-.calculate-btn, .reset-btn {
-    min-height: 46px;
-    padding: 0.7rem 1.25rem;
-    font-family: "DM Sans", sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    gap: 10px;
+    margin-top: 24px;
 }
 
 .calculate-btn {
-    color: #fffdf5;
-    background: #a55364;
-    border: 1px solid #a55364;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
 }
 
-.reset-btn {
-    color: #493b35;
-    background: transparent;
-    border: 1px solid #d8c7ba;
+.calculate-btn:hover {
+    background: var(--pink);
+    border-color: var(--pink);
 }
 
-.calculate-btn:hover, .reset-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px #493b3526;
-}
+
+/* =========================
+   ESTIMATED COST PANEL
+========================= */
 
 .result-panel {
     min-width: 0;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    background: #dcecf1;
-    border-left: 1px dashed #9cb9c2;
-}
+    padding: clamp(24px, 3vw, 44px);
 
-.empty-result {
-    height: 100%;
-    min-height: 350px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-}
-
-.empty-result p {
-    color: #75645d;
-    font-size: 0.88rem;
-    line-height: 1.6;
-}
-
-.empty-result[hidden], #result-content[hidden] {
-    display: none !important;
+    background: var(--soft);
+    border-left: 1px solid var(--line);
 }
 
 .result-label {
-    margin: 0;
-    color: #75645d;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    color: var(--muted);
 }
 
 .total-price {
-    margin: 0.25rem 0 0;
-    color: #493b35;
-    font-family: "DM Serif Display", Georgia, serif;
-    font-size: clamp(3rem, 5vw, 4.5rem);
-    font-weight: 600;
+    margin: 12px 0 2px;
+
+    font: 400 clamp(42px, 5vw, 76px)/1.15 var(--serif);
+
+    letter-spacing: -0.045em;
+    color: var(--pink);
+
+    overflow-wrap: anywhere;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.currency-label {
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .result-divider {
-    height: 1px;
-    margin: 1.5rem 0;
-    background: #c49aa3;
+    border-top: 1px dashed var(--pink);
+    margin: 25px 0;
 }
 
+.result-panel h2 {
+    font-size: 27px;
+}
+
+.empty-result > p:last-child {
+    max-width: 330px;
+    margin-top: 12px;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================
+   PRICE BREAKDOWN
+========================= */
+
 #price-breakdown {
-    margin: 1rem 0 0;
+    margin-top: 16px;
 }
 
 .breakdown-row {
-    padding: 0.55rem 0;
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid #493b351a;
-}
+    align-items: baseline;
 
-.breakdown-row dt, .breakdown-row dd {
-    margin: 0;
+    gap: 14px;
+    padding: 11px 0;
+
+    border-bottom: 1px solid var(--line);
+
+    font-size: 14px;
 }
 
 .breakdown-row dt {
-    color: #75645d;
+    color: var(--muted);
 }
 
 .breakdown-row dd {
-    color: #493b35;
-    font-weight: 500;
+    font: 13px/1.5 var(--mono);
+    white-space: nowrap;
 }
 
-#backbtn {
-    position: absolute;
-    top: clamp(1rem, 3vw, 2rem);
-    left: clamp(1rem, 3vw, 2rem);
-    z-index: 30;
-    width: 48px;
-    height: 48px;
-    padding: 11px;
-    display: grid;
-    place-items: center;
-    background: #fffdf5;
-    border: 2px dashed #a55364;
-    border-radius: 8px;
-    box-shadow: 0 5px 12px #493b352e;
-    cursor: pointer;
-    transform: rotate(-4deg);
-    transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+#result-content {
+    animation: reveal 0.35s ease-out both;
 }
 
-#backbtn img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-#backbtn:hover {
-    background-color: #efd6d8;
-    box-shadow: 0 7px 16px #493b3540;
-    transform: rotate(0deg) translateY(-2px);
-}
-
-#backbtn:active {
-    transform: rotate(0deg) translateY(1px);
-    box-shadow: 0 3px 7px  #493b352e;
-}
-
-#backbtn:focus-visible {
-    outline: 3px solid #a55364;
-    outline-offset: 3px;
-}
-
-@media (max-width: 600px) {
-    .shipping-page {
-        width: 100%;
-        padding: 5.25rem 1rem 2rem;
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
     }
 
-    .page-intro {
-        margin-bottom: 1.5rem;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.demo-note {
+    margin: 15px 0 48px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+footer {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding-block: 20px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+    .shell {
+        width: calc(100% - 44px);
     }
 
-    .project-label {
-        font-size: 0.75rem;
+}
+
+@media (max-width: 760px) {
+
+    .shell {
+        width: calc(100% - 28px);
     }
 
-    .project-image {
-        width: 200px;
-        height: 500px;
+    .nav {
+        min-height: 60px;
     }
 
-    .page-intro h1 {
-        font-size: clamp(2.6rem, 13vw, 3.7rem);
-        line-height: 1;
+    .brand strong {
+        display: none;
     }
 
-    .page-intro p {
-        margin-top: 0.8rem;
-        font-size: 0.9rem;
-        line-height: 1.55;
+    .intro {
+        padding: 30px 0 24px;
     }
 
     .calculator-card {
-        width: 100%;
-        display: block;
-        overflow: hidden;
-        border-radius: 12px;
-    }
-
-    #shipping-form {
-        width: 100%;
-        padding: 1.25rem;
-    }
-
-    .form-heading h2 {
-        font-size: 1.6rem;
-    }
-
-    .field-grid {
-        margin-top: 1.5rem;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.1rem;
-    }
-
-    .form-field {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .form-field input, .form-field select {
-        width: 100%;
-        min-width: 0;
-        min-height: 48px;
-        font-size: 16px;
-    }
-
-    .helper {
-        min-height: 0;
-        margin-top: 0.4rem;
-        font-size: 0.75rem;
-    }
-
-    .options {
-        margin-top: 1.25rem;
-    }
-
-    .checkbox-option {
-        width: 100%;
-        padding: 0.9rem;
-    }
-
-    .checkbox-option strong {
-        font-size: 0.88rem;
-    }
-
-    .checkbox-option small {
-        font-size: 0.75rem;
-    }
-
-    .form-actions {
-        width: 100%;
-        margin-top: 0.75rem;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.75rem;
-    }
-
-    .calculate-btn, .reset-btn {
-        width: 100%;
-        min-height: 48px;
+        grid-template-columns: 1fr;
     }
 
     .result-panel {
-        width: 100%;
-        min-width: 0;
-        padding: 1.25rem;
-        border-top: 1px dashed #c49aa3;
         border-left: 0;
-        scroll-margin-top: 1rem;
-    }
-
-    .empty-result {
-        min-height: 200px;
-        padding: 1rem 0;
-    }
-
-    .empty-result h2 {
-        font-size: 1.5rem;
-    }
-
-    .empty-result p {
-        max-width: 300px;
-        margin-right: auto;
-        margin-left: auto;
+        border-top: 1px solid var(--line);
     }
 
     .total-price {
-        font-size: clamp(3rem, 16vw, 4rem);
+        font-size: clamp(48px, 10vw, 70px);
     }
 
-    .result-panel h2 {
-        font-size: 1.6rem;
+}
+
+@media (max-width: 420px) {
+
+    .field-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
     }
 
-    .breakdown-row {
-        font-size: 0.85rem;
+    #shipping-form,
+    .result-panel {
+        padding: 20px;
     }
 
-    .estimate-note {
-        font-size: 0.7rem;
+    .form-actions {
+        align-items: stretch;
     }
 
-    #backbtn {
-        top: 1rem;
-        left: 1rem;
-        width: 44px;
-        height: 44px;
-        padding: 10px;
+    .calculate-btn {
+        flex: 1;
     }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }

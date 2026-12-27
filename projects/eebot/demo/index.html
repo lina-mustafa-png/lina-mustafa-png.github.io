@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>EEBOT Maze Navigation</title>
+
+    <meta name="description" content="Interactive demonstration of an HCS12 assembly robot that follows tape, recovers from dead ends and returns along its stored route.">
+
+    <link rel="icon" href="../../../images/favicon.png">
+    <link rel="stylesheet" href="demo.css">
+    <script src="demo.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="shell nav">
+
+            <a class="brand" href="../../../index.html">
+                <span>LM<span>.</span></span>
+                <strong>Lina Mustafa</strong>
+            </a>
+
+            <a class="back" href="../../../index.html#projects">
+                ← Back to portfolio
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="shell">
+
+        <!-- INTRODUCTION -->
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                Embedded systems / COE538
+            </p>
+
+            <h1>EEBOT <em>maze navigation.</em></h1>
+
+            <p class="lead">
+                An autonomous tape-following robot programmed in HCS12
+                assembly. Explore its finite-state machine, dead-end
+                recovery and stored-route navigation in an interactive model.
+            </p>
+
+            <ul class="tags">
+                <li>HCS12 assembly</li>
+                <li>Finite-state machine</li>
+                <li>Sensor feedback</li>
+                <li>Embedded systems</li>
+            </ul>
+
+            <p style="margin-top:16px">
+                <a href="../source/index.html"
+                   style="color:var(--pink);font-weight:700;text-decoration:underline">
+                    View original assembly source ↗
+                </a>
+            </p>
+
+        </section>
+
+        <!-- INTERACTIVE SIMULATION -->
+
+        <section class="simulation" aria-labelledby="simulation-title">
+
+            <div class="sim-header">
+
+                <div>
+                    <h2 id="simulation-title">Interactive maze</h2>
+                </div>
+
+                <button class="primary" id="auto">
+                    ▶ Run full demonstration
+                </button>
+
+            </div>
+
+            <div class="sim-layout">
+
+                <div class="map-column">
+
+                    <div class="map-wrap">
+
+                        <canvas id="maze"
+                                width="760"
+                                height="470"
+                                role="img"
+                                aria-label="Top-down illustration of the EEBOT tape maze">
+                        </canvas>
+
+                        <div class="map-legend">
+                            <span><i class="tape"></i>Tape</span>
+                            <span><i class="visited"></i>Explored</span>
+                            <span><i class="return"></i>Return</span>
+                            <span><i class="block"></i>Barrier</span>
+                        </div>
+
+                    </div>
+
+                    <div class="transport">
+
+                        <button id="pause" disabled>Ⅱ Pause</button>
+                        <button id="reset">↺ Reset</button>
+
+                        <label class="speed">
+                            Speed
+                            <select id="speed">
+                                <option value="0.25">0.25× — Extra slow</option>
+                                <option value="0.5">0.5× — Slow</option>
+                                <option value="0.75" selected>0.75× — Default</option>
+                                <option value="1">1× — Normal</option>
+                                <option value="1.5">1.5× — Fast</option>
+                                <option value="2">2× — Extra fast</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <!-- ROBOT TELEMETRY -->
+
+                    <div class="telemetry">
+
+                        <div>
+                            <span>Navigation mode</span>
+                            <strong id="mode">EXPLORE</strong>
+                        </div>
+
+                        <div>
+                            <span>Movement state</span>
+                            <strong id="state">ST_WAIT_PRESS</strong>
+                        </div>
+
+                        <div>
+                            <span>Junction index</span>
+                            <strong id="junction">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Heading</span>
+                            <strong id="heading">East</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="memory">
+
+                        <span>Stored headings · MAZE_SOL</span>
+
+                        <code id="memory">[E]</code>
+
+                    </div>
+
+                </div>
+
+                <!-- BUMPER CONTROLS -->
+
+                <aside class="controls" aria-labelledby="controls-title">
+
+                    <h3 id="controls-title">Control the robot</h3>
+
+                    <p>
+                        Run the complete route automatically, or click
+                        either bumper button (or the bumper plates on the
+                        robot) to test the navigation logic.
+                    </p>
+
+                    <button class="bumper" id="front">
+
+                        <span class="bumper-icon" aria-hidden="true">↑</span>
+
+                        <span>
+                            <strong>Press front bumper</strong>
+
+                            <small>
+                                Start from idle; in exploration, back up
+                                and turn around after a collision.
+                            </small>
+                        </span>
+
+                        <span id="front-light"
+                              class="light"
+                              aria-hidden="true"></span>
+
+                    </button>
+
+                    <button class="bumper" id="rear" disabled>
+
+                        <span class="bumper-icon" aria-hidden="true">↓</span>
+
+                        <span>
+                            <strong>Press rear bumper</strong>
+
+                            <small>
+                                Switch from exploration to return;
+                                a second rear tap stops the robot.
+                            </small>
+                        </span>
+
+                        <span id="rear-light"
+                              class="light"
+                              aria-hidden="true"></span>
+
+                    </button>
+
+                    <p class="hint" id="hint">
+                        Press the front bumper to begin a manual run.
+                    </p>
+
+                    <section class="explanation"
+                             aria-live="polite"
+                             aria-atomic="true">
+
+                        <span class="eyebrow">Current decision</span>
+
+                        <h4 id="decision">Waiting to start</h4>
+
+                        <p id="explanation">
+                            The robot begins in ST_WAIT_PRESS.
+                            Press the front bumper; releasing it
+                            enables line tracking.
+                        </p>
+
+                    </section>
+
+                    <details class="event-log">
+
+                        <summary>Movement log</summary>
+
+                        <ol id="log">
+                            <li>Ready — motors stopped.</li>
+                        </ol>
+
+                    </details>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <!-- TECHNICAL EXPLANATION -->
+
+        <section class="technical">
+
+            <div>
+
+                <h2>How it <em>works.</em></h2>
+
+                <div class="feature">
+
+                    <h3>Line following</h3>
+
+                    <p>
+                        Five guider readings are scanned through the A/D
+                        converter. The calibrated E/F range ($73–$7F)
+                        keeps the robot centered; short steering corrections
+                        compensate for drift.
+                    </p>
+
+                </div>
+
+                <div class="feature">
+
+                    <h3>Dead-end recovery</h3>
+
+                    <p>
+                        In exploration mode, a front bumper press after
+                        a junction initiates backup, a 180° pivot and
+                        backtracking. At the original junction, the stored
+                        exit heading is updated instead of counting it twice.
+                    </p>
+
+                </div>
+
+                <div class="feature">
+
+                    <h3>Return navigation</h3>
+
+                    <p>
+                        A rear bumper tap changes the mode to return.
+                        At each junction, the program reads the previous
+                        saved heading, reverses it and decrements the
+                        junction index. The robot halts at the starting section.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <figure class="hardware">
+
+                <img src="hardware.jpg"
+                     alt="The physical EEBOT with its microcontroller, LCD, and sensors on the black tape course.">
+
+                <figcaption>
+                    Physical EEBOT on the lab tape maze
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="shell footer">
+
+            <a href="../../../index.html#projects">
+                Explore other projects ↗
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

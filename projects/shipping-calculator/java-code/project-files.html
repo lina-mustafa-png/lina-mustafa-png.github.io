@@ -1,88 +1,796 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head> 
-        <meta charset="UTF-8"/> <!-- describes the charcter system used -->
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <!-- proper display on different screen sizes -->
-        <title>code files</title>
-        <link rel="stylesheet" href="../../code-files.css"/>
-        <link rel="icon" type="image/png" href="../../../images/favicon.png">
-        <link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@400;500;600&family=Andada+Pro:wght@400;500&display=swap" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    </head>
-    <body>
-        <button id="backbtn"> <img src="../../../images/backbtn.png" width="20" height="20"></button>
+    <title>Shipping Calculator Source Code | Lina Mustafa</title>
 
-        <main class="code-page">
-            <header class="header">
-                <span class="project-label">Java Project</span>
-                <h1>Shipping Cost Calculator</h1>
-                <p>Explore the original Java source files used to make the shipping calculator.</p>
-            </header>
+    <link rel="icon" href="../../../images/favicon.png">
+    <link rel="stylesheet" href="../demo/shipping-style.css">
 
-            <section class="files-panel">
-                <div class="section-heading">
-                    <div>
-                        <span class="section">01</span>
-                        <h2>Project Files</h2>
-                    </div>
-                    <span class="file-count">5 files</span>
+    <style>
+
+        /* =========================
+           SOURCE PAGE
+        ========================= */
+
+        .source-page {
+            padding-bottom: 50px;
+        }
+
+        .source-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .primary {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
+        }
+
+        .primary:hover {
+            background: var(--pink);
+            color: var(--paper);
+        }
+
+        .nav > a:last-child:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           SOURCE VIEWER LAYOUT
+        ========================= */
+
+        .source-layout {
+            display: grid;
+            grid-template-columns: minmax(190px, 245px) minmax(0, 1fr);
+            gap: 24px;
+        }
+
+        .source-sidebar,
+        .source-editor {
+            min-width: 0;
+            background: var(--paper);
+            border: 1px solid var(--line);
+        }
+
+
+        /* =========================
+           FILE SIDEBAR
+        ========================= */
+
+        .source-sidebar {
+            padding: 18px;
+        }
+
+        .source-sidebar h2 {
+            font-size: 27px;
+            margin-bottom: 16px;
+        }
+
+        .file-button {
+            display: block;
+            width: 100%;
+            padding: 13px 9px;
+
+            text-align: left;
+            background: transparent;
+
+            border: 0;
+            border-top: 1px solid var(--line);
+
+            font-weight: 700;
+            font-size: 13px;
+
+            overflow-wrap: anywhere;
+
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .file-button:hover,
+        .file-button[aria-pressed="true"] {
+            background: var(--soft);
+            color: var(--pink);
+        }
+
+
+        /* =========================
+           CODE EDITOR TOOLBAR
+        ========================= */
+
+        .code-top,
+        .source-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 14px;
+
+            border-bottom: 1px solid var(--line);
+            flex-wrap: wrap;
+        }
+
+        .code-top {
+            justify-content: space-between;
+            background: var(--soft);
+            font: 12px/1.5 var(--mono);
+        }
+
+        .code-top a {
+            text-decoration: underline;
+        }
+
+        .code-top button,
+        .source-search button {
+            background: var(--paper);
+            border: 1px solid var(--line);
+
+            padding: 6px 10px;
+
+            font: 700 12px/1.5 var(--sans);
+        }
+
+        .code-top button:hover:not(:disabled),
+        .source-search button:hover:not(:disabled) {
+            border-color: var(--pink);
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+
+        /* =========================
+           SEARCH BAR
+        ========================= */
+
+        .source-search input {
+            flex: 1;
+            min-width: 100px;
+
+            padding: 10px 12px;
+
+            border: 1px solid var(--line);
+            background: var(--paper);
+            border-radius: 0;
+        }
+
+        #matches {
+            color: var(--muted);
+            font: 11px/1.5 var(--mono);
+        }
+
+        #matches:empty {
+            display: none;
+        }
+
+
+        /* =========================
+           CODE DISPLAY
+        ========================= */
+
+        .code-scroll {
+            height: 65vh;
+            min-height: 320px;
+
+            margin: 0;
+            padding: 15px 0;
+
+            overflow: auto;
+
+            font: 12px/1.7 var(--mono);
+            tab-size: 4;
+        }
+
+        .code-scroll code {
+            display: block;
+            width: max-content;
+            min-width: 100%;
+            font: inherit;
+        }
+
+        .source-line {
+            display: block;
+            position: relative;
+
+            padding: 0 18px 0 5em;
+            min-height: 1.7em;
+
+            white-space: pre;
+        }
+
+        .source-line::before {
+            content: attr(data-line);
+
+            position: absolute;
+            left: 0;
+
+            width: 4em;
+            text-align: right;
+
+            color: var(--muted);
+            user-select: none;
+        }
+
+        .source-line.match {
+            background: var(--soft);
+        }
+
+        .source-line.current {
+            background: var(--blush);
+        }
+
+        .source-status {
+            border-top: 1px solid var(--line);
+
+            padding: 12px 14px;
+
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 760px) {
+
+            .source-layout {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            #file-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px;
+            }
+
+            .source-sidebar {
+                padding: 14px;
+            }
+
+            .code-scroll {
+                height: 62vh;
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-header">
+
+        <div class="shell nav">
+
+            <a class="brand" href="../../../index.html">
+                <span>LM<span>.</span></span>
+                <strong>Lina Mustafa</strong>
+            </a>
+
+            <a href="../../../index.html#projects">
+                ← Back to portfolio
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- PROJECT INTRODUCTION -->
+
+    <main class="shell source-page">
+
+        <section class="intro">
+
+            <p class="eyebrow">
+                Software development / Java
+            </p>
+
+            <h1>
+                Shipping Calculator <em>source code.</em>
+            </h1>
+
+            <p class="lead">
+                Explore the original Java classes, inheritance and
+                shipping-cost calculations.
+            </p>
+
+            <div class="source-actions">
+
+                <a class="button primary" href="../demo/index.html">
+                    Interactive demo ↗
+                </a>
+
+                <a class="button" href="shipping-source.zip" download>
+                    Download source files ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOURCE VIEWER -->
+
+        <div class="source-layout">
+
+
+            <!-- FILE SIDEBAR -->
+
+            <nav class="source-sidebar" aria-label="Project files">
+
+                <h2>Project files</h2>
+
+                <div id="file-list"></div>
+
+            </nav>
+
+
+            <!-- CODE EDITOR -->
+
+            <section class="source-editor" aria-label="Java source viewer">
+
+                <div class="code-top">
+
+                    <strong id="filename">Main.java</strong>
+
+                    <span id="file-size"></span>
+
+                    <a id="download" href="Main.java" download>
+                        Download ↓
+                    </a>
+
+                    <button id="copy" type="button" disabled>
+                        Copy code
+                    </button>
+
                 </div>
 
-                <div class="file-list">
-                    <a class="file-card" href="ExpressParcel.java">
-                        <span class="file-icon">JAVA</span>
-                        <span class="file-info">
-                            <strong>ExpressParcel.java</strong>
-                            <small>Express delivery pricing and options.</small>
-                        </span>
-                        <span class="arrow">View →</span>
-                    </a>
 
-                    <a class="file-card" href="InternationalParcel.java">
-                        <span class="file-icon">JAVA</span>
-                        <span class="file-info">
-                            <strong>InternationalParcel.java</strong>
-                            <small>International fees and customs charges.</small>
-                        </span>
-                        <span class="arrow">View →</span>
-                    </a>
+                <!-- SEARCH BAR -->
 
-                    <a class="file-card" href="Main.java">
-                        <span class="file-icon">JAVA</span>
-                        <span class="file-info">
-                            <strong>Main.java</strong>
-                            <small>Application entry point.</small>
-                        </span>
-                        <span class="arrow">View →</span>
-                    </a>
+                <div class="source-search">
 
-                    <a class="file-card" href="Parcel.java">
-                        <span class="file-icon">JAVA</span>
-                        <span class="file-info">
-                            <strong>Parcel.java</strong>
-                            <small>Base parcel class and shared calculations.</small>
-                        </span>
-                        <span class="arrow">View →</span>
-                    </a>
+                    <input
+                        id="find"
+                        type="search"
+                        placeholder="Find in file"
+                        aria-label="Find in file"
+                        disabled
+                    >
 
-                    <a class="file-card" href="StandardParcel.java">
-                        <span class="file-icon">JAVA</span>
-                        <span class="file-info">
-                            <strong>StandardParcel.java</strong>
-                            <small>Standard delivery pricing.</small>
-                        </span>
-                        <span class="arrow">View →</span>
-                    </a>
+                    <button
+                        id="previous"
+                        type="button"
+                        aria-label="Previous match"
+                        disabled
+                    >
+                        ↑
+                    </button>
+
+                    <button
+                        id="next"
+                        type="button"
+                        aria-label="Next match"
+                        disabled
+                    >
+                        ↓
+                    </button>
+
+                    <span id="matches" role="status"></span>
+
                 </div>
 
-                <p class="note">These files contain the original Java implementation. View the browser demo to interact with the project.</p>
+
+                <!-- SOURCE CODE -->
+
+                <pre class="code-scroll" id="scroll" tabindex="0"><code id="code"></code></pre>
+
+                <p class="source-status" id="status" role="status">
+                    Loading source…
+                </p>
+
             </section>
-        </main>
-        
-        <script>
-            document.getElementById("backbtn").onclick = function () {
-                window.location.href = "../../../index.html#projects";
-            };
-        </script>
-    </body>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="shell footer">
+
+            <span>
+                Lina Mustafa
+            </span>
+
+            <a href="../demo/index.html">
+                Back to interactive demo ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- EMBEDDED ORIGINAL JAVA FILES -->
+
+    <script type="application/json" id="source-data">
+{
+    "Main.java": "public class Main {\n    public static void main(String[] args) {\n        Parcel[] parcels = new Parcel[] {\n            new StandardParcel(2.0, 120, true, \"M\"),\n            new ExpressParcel(1.0, 40, false, \"S\", true),\n            new InternationalParcel(3.2, 800, true, \"EU\", 0.12),\n        };\n\n        for (Parcel p : parcels) {\n            System.out.printf(\"  Cost: $%.2f%n\", p.shippingCost());\n        }\n    }\n    \n}\n",
+
+    "Parcel.java": "public class Parcel {\n    protected final double weightKg;\n    protected final double distanceKm;\n    protected final boolean insured;\n\n    public Parcel(double weightKg, double distanceKm, boolean insured) {\n        if (weightKg \u003c= 0 || distanceKm \u003c 0) {\n            throw new IllegalArgumentException(\"Weight must be > 0 and distance >= 0\");\n        }\n        this.weightKg = weightKg;\n        this.distanceKm = distanceKm;\n        this.insured = insured;\n    }\n\n    public double shippingCost() {\n        // Base: weight + distance, with small base fee\n        double base = 3.50 + (weightKg * 1.20) + (distanceKm * 0.05);\n        if (insured) base += Math.max(1.50, 0.02 * base);\n        return base;\n    }\n}",
+
+    "StandardParcel.java": "class StandardParcel extends Parcel {\n    // sizeTier: S/M/L affects handling\n    protected final String sizeTier;\n\n    public StandardParcel(double weightKg, double distanceKm, boolean insured, String sizeTier) {\n        super(weightKg, distanceKm, insured);\n        if (!sizeTier.matches(\"[SML]\")) {\n            throw new IllegalArgumentException(\"sizeTier must be S, M, or L\");\n        }\n        this.sizeTier = sizeTier;\n    }\n\n    @Override\n    public double shippingCost() {\n        double cost = super.shippingCost();\n        double handling= 0;\n        if (null != sizeTier)\n        //Write lines of codes that calculates handeling based on sizeTier\n        switch (sizeTier) {\n            case \"S\":\n                handling = 0.75;\n                break;\n            case \"M\":\n                handling = 1.25;\n                break;\n            case \"L\":\n                handling = 1.75;\n                break;\n            default:\n                break;\n        }\n       \n    return cost + handling;\n    }\n\n}\n",
+
+    "ExpressParcel.java": "\nclass ExpressParcel extends StandardParcel {\n    private final boolean sameDay;\n\n    public ExpressParcel(double weightKg, double distanceKm, boolean insured,\n                         String sizeTier, boolean sameDay) {\n       super(weightKg, distanceKm, insured, sizeTier);\n       this.sameDay = sameDay;\n       \n    }\n\n    @Override\n    public double shippingCost() {\n        double cost = super.shippingCost();\n        cost *= 1.35; // express speed premium\n        if (sameDay == true){\n            cost += 7.50;\n        }\n        return cost;\n    }\n}",
+
+    "InternationalParcel.java": "public class InternationalParcel extends Parcel {\n       private final String region;      // e.g., \"EU\", \"APAC\", \"NA\"\n    private final double customsRate; // 0.0 - 0.25 (percentage of base as duties)\n\n    public InternationalParcel(double weightKg, double distanceKm, boolean insured,\n                               String region, double customsRate) {\n        super(weightKg, distanceKm, insured);\n        if (customsRate \u003c 0 || customsRate > 0.25) {\n            throw new IllegalArgumentException(\"customsRate must be between 0.0 and 0.25\");\n        }\n        this.region = region;\n        this.customsRate = customsRate;\n    }\n\n    @Override\n    public double shippingCost() {\n       double baseShipping = super.shippingCost();\n       double handling = 8.00;\n       double customsDuty = customsRate * baseShipping;\n       \n       return (baseShipping + handling + customsDuty);\n       \n    }\n    \n}\n"
+}
+    </script>
+
+
+    <!-- SOURCE VIEWER JAVASCRIPT -->
+
+    <script>
+
+        const $ = id => document.getElementById(id);
+
+        const sources = JSON.parse(
+            $("source-data").textContent
+        );
+
+        const files = [
+            "Main.java",
+            "Parcel.java",
+            "StandardParcel.java",
+            "ExpressParcel.java",
+            "InternationalParcel.java"
+        ];
+
+        let request = 0;
+        let original = "";
+        let rows = [];
+        let found = [];
+        let current = -1;
+        let downloadURL = null;
+
+
+        /* =========================
+           CREATE FILE BUTTONS
+        ========================= */
+
+        files.forEach(file => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "file-button";
+            button.textContent = file;
+            button.dataset.file = file;
+
+            button.setAttribute("aria-pressed", "false");
+
+            button.onclick = () => load(file);
+
+            $("file-list").append(button);
+
+        });
+
+
+        /* =========================
+           DISPLAY SOURCE CODE
+        ========================= */
+
+        function render(text, file, savedCopy) {
+
+            original = text;
+
+            const lines = text
+                .replace(/\r\n?/g, "\n")
+                .replace(/\n$/, "")
+                .split("\n");
+
+            const fragment = document.createDocumentFragment();
+
+            rows = lines.map((line, index) => {
+
+                const span = document.createElement("span");
+
+                span.className = "source-line";
+                span.dataset.line = index + 1;
+                span.textContent = line;
+
+                fragment.append(span);
+
+                return span;
+
+            });
+
+            $("code").replaceChildren(fragment);
+
+            $("file-size").textContent = lines.length + " lines";
+
+            $("scroll").scrollTop = 0;
+            $("scroll").scrollLeft = 0;
+
+            $("find").value = "";
+            $("find").disabled = false;
+            $("copy").disabled = false;
+
+            if (downloadURL) {
+                URL.revokeObjectURL(downloadURL);
+            }
+
+            downloadURL = URL.createObjectURL(
+                new Blob([text], {
+                    type: "text/plain;charset=utf-8"
+                })
+            );
+
+            $("download").href = downloadURL;
+            $("download").download = file;
+
+            $("status").textContent = savedCopy
+                ? "Original Java source · bundled copy"
+                : "Original Java source";
+
+            search();
+
+        }
+
+
+        /* =========================
+           LOAD SELECTED FILE
+        ========================= */
+
+        async function load(file) {
+
+            const id = ++request;
+
+            $("filename").textContent = file;
+            $("file-size").textContent = "";
+
+            $("code").replaceChildren();
+
+            $("status").textContent = "Loading source…";
+
+            $("find").disabled = true;
+            $("copy").disabled = true;
+
+            $("previous").disabled = true;
+            $("next").disabled = true;
+
+            $("matches").textContent = "";
+
+            $("download").href = file;
+            $("download").download = file;
+
+            $("file-list")
+                .querySelectorAll("button")
+                .forEach(button => {
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(button.dataset.file === file)
+                    );
+
+                });
+
+            let text = sources[file];
+            let savedCopy = true;
+
+            if (location.protocol !== "file:") {
+
+                try {
+
+                    const response = await fetch(file, {
+                        cache: "no-cache"
+                    });
+
+                    if (!response.ok) {
+                        throw new Error("File unavailable");
+                    }
+
+                    const live = await response.text();
+
+                    if (/^\s*(<!doctype|<html)/i.test(live)) {
+                        throw new Error("Not a Java file");
+                    }
+
+                    text = live;
+                    savedCopy = false;
+
+                } catch {
+
+                    // Use the original bundled copy when
+                    // the Java file is unavailable.
+
+                }
+
+            }
+
+            if (id === request) {
+                render(text, file, savedCopy);
+            }
+
+        }
+
+
+        /* =========================
+           SEARCH SOURCE CODE
+        ========================= */
+
+        function search() {
+
+            rows.forEach(row => {
+                row.classList.remove("match", "current");
+            });
+
+            found = [];
+            current = -1;
+
+            const query = $("find")
+                .value
+                .trim()
+                .toLowerCase();
+
+            if (query) {
+
+                rows.forEach((row, index) => {
+
+                    if (
+                        row.textContent
+                            .toLowerCase()
+                            .includes(query)
+                    ) {
+
+                        row.classList.add("match");
+                        found.push(index);
+
+                    }
+
+                });
+
+            }
+
+            $("matches").textContent = query
+                ? "No matches"
+                : "";
+
+            $("previous").disabled = !found.length;
+            $("next").disabled = !found.length;
+
+            if (found.length) {
+                move(1);
+            }
+
+        }
+
+
+        /* =========================
+           MOVE BETWEEN MATCHES
+        ========================= */
+
+        function move(direction) {
+
+            if (!found.length) {
+                return;
+            }
+
+            if (current >= 0) {
+
+                rows[found[current]]
+                    .classList
+                    .remove("current");
+
+            }
+
+            current = (
+                current +
+                direction +
+                found.length
+            ) % found.length;
+
+            const row = rows[found[current]];
+
+            row.classList.add("current");
+
+            const scroller = $("scroll");
+
+            scroller.scrollTop +=
+                row.getBoundingClientRect().top
+                - scroller.getBoundingClientRect().top
+                - 35;
+
+            $("matches").textContent =
+                (current + 1) + " of " + found.length;
+
+        }
+
+        $("find").oninput = search;
+
+        $("find").onkeydown = event => {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                move(event.shiftKey ? -1 : 1);
+
+            }
+
+        };
+
+        $("previous").onclick = () => move(-1);
+
+        $("next").onclick = () => move(1);
+
+
+        /* =========================
+           COPY SOURCE CODE
+        ========================= */
+
+        $("copy").onclick = async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(original);
+
+                $("status").textContent = "Code copied!";
+
+            } catch {
+
+                const field = document.createElement("textarea");
+
+                field.value = original;
+                field.style.position = "fixed";
+                field.style.opacity = "0";
+
+                document.body.append(field);
+
+                field.select();
+
+                let copied = false;
+
+                try {
+                    copied = document.execCommand("copy");
+                } catch {}
+
+                field.remove();
+
+                $("status").textContent = copied
+                    ? "Code copied!"
+                    : "Copy unavailable in this browser. Use Download instead.";
+
+            }
+
+        };
+
+
+        /* =========================
+           INITIAL FILE
+        ========================= */
+
+        load(files[0]);
+
+    </script>
+
+</body>
 </html>

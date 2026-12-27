@@ -1,0 +1,17 @@
+﻿
+Session altered.
+
+=============================================
+TOURS WITH MORE THAN 4 TRAVELLERS
+=============================================
+
+Tour Name                                                    Total Travellers
+------------------------------------------------------------ ----------------
+Weekend in Montreal                                                         9
+Classic Italy                                                               8
+Brazil Coast and Rainforest                                                 5
+Moroccan Desert Adventure                                                   5
+Iberian Highlights                                                          5
+
+
+

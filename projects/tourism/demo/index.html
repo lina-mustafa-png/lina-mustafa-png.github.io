@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Interactive browser demonstration of Lina Mustafa's Tourism Agency Booking System project.">
+
+  <title>Tourism Agency</title>
+
+  <link rel="icon" href="../../../images/favicon.png">
+  <link rel="stylesheet" href="demo.css">
+
+  <script src="data.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="shell nav">
+
+      <a class="brand" href="../../../index.html">
+        <span>LM<span>.</span></span>
+        <strong>Lina Mustafa</strong>
+      </a>
+
+      <a href="../../../index.html#projects">
+        ← Back to portfolio
+      </a>
+
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- Introduction -->
+
+    <section class="intro">
+
+      <p class="eyebrow">
+        Database systems / Oracle SQL + Python
+      </p>
+
+      <h1>Tourism Agency <em>Booking System.</em></h1>
+
+      <p class="lead">
+        Explore a relational database for managing tours,
+        customers, bookings and payments, based on my CPS510 - Database Systems
+        project.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="../source/index.html">
+          View original source ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- Interactive Dashboard -->
+
+    <section class="dashboard" aria-label="Interactive database demonstration">
+
+      <div class="dashboard-head">
+
+        <div>
+          <h2>Database explorer</h2>
+          <p>Sample data for browser</p>
+        </div>
+
+        <button id="reset" type="button">
+          ↺ Reset demo
+        </button>
+
+      </div>
+
+      <div class="metrics" id="metrics"></div>
+
+      <nav class="tabs" aria-label="Dashboard sections">
+
+        <button data-view="reports" aria-current="page">
+          SQL reports
+        </button>
+
+        <button data-view="records">
+          Browse tables
+        </button>
+
+        <button data-view="entry">
+          Data entry
+        </button>
+
+        <button data-view="schema">
+          Database schema
+        </button>
+
+      </nav>
+
+      <!-- SQL Reports -->
+
+      <section id="reports" class="view">
+
+        <div class="report-layout">
+
+          <aside class="report-list">
+
+            <h3>Advanced SQL reports</h3>
+
+            <div id="report-list"></div>
+
+          </aside>
+
+          <div class="report-main">
+
+            <div class="report-head">
+
+              <div>
+                <p class="eyebrow" id="technique"></p>
+                <h3 id="report-title"></h3>
+                <p id="report-description"></p>
+              </div>
+
+              <button class="primary" id="run-query">
+                Run report ↗
+              </button>
+
+            </div>
+
+            <div class="code-panel">
+
+              <div class="code-top">
+
+                <span>Original Oracle SQL</span>
+
+                <button id="copy-query">
+                  Copy SQL
+                </button>
+
+              </div>
+
+              <pre><code id="query-code"></code></pre>
+
+            </div>
+
+            <div class="result-head">
+
+              <h4>Results</h4>
+
+              <span id="result-status" role="status"></span>
+
+            </div>
+
+            <div class="table-scroll" id="report-results"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Browse Database Tables -->
+
+      <section id="records" class="view" hidden>
+
+        <div class="section-top">
+
+          <div>
+
+            <h3>Browse records</h3>
+
+            <p>Explore all 15 tables from the original relational schema.</p>
+
+          </div>
+
+          <label>
+            Table
+            <select id="browse-table"></select>
+          </label>
+
+        </div>
+
+        <div class="table-scroll" id="table-results"></div>
+
+        <p id="table-count" class="hint"></p>
+
+      </section>
+
+      <!-- Data Entry -->
+
+      <section id="entry" class="view" hidden>
+
+        <div class="section-top">
+
+          <div>
+            <h3>Add a record</h3>
+            <p>Try adding sample data and running the reports again.</p>
+          </div>
+
+          <label>
+
+            Record type
+
+            <select id="entry-type">
+              <option value="tour">Tour</option>
+              <option value="customer">Customer</option>
+              <option value="booking">Booking</option>
+              <option value="payment">Payment</option>
+            </select>
+
+          </label>
+
+        </div>
+
+        <form id="entry-form" class="entry-form"></form>
+
+        <p class="form-status" id="form-status" role="status"></p>
+
+        <p class="hint">
+          Changes are temporary and unique to this session.
+        </p>
+
+      </section>
+
+      <!-- Database Schema -->
+
+      <section id="schema" class="view" hidden>
+
+        <div class="section-top">
+
+          <div>
+
+            <h3>Relational schema</h3>
+
+            <p>
+              Inspect the primary keys, foreign keys and
+              payment subtype relationships.
+            </p>
+
+          </div>
+
+          <label>
+
+            Find table
+
+            <input
+              id="schema-search"
+              type="search"
+              placeholder="e.g. payment"
+            >
+
+          </label>
+
+        </div>
+
+        <div id="schema-grid" class="schema-grid"></div>
+
+        <div class="integrity">
+
+          <h3>Payment integrity</h3>
+
+          <p>
+            Four Oracle triggers validate the payment subtypes
+            and prevent a payment method from being changed
+            while subtype records exist. The original SQL is
+            available in the source viewer.
+          </p>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <!-- Technical Overview -->
+
+    <section class="technical">
+
+      <div>
+
+        <p class="eyebrow">My contribution</p>
+
+        <h2>From schema <em>to application.</em></h2>
+
+        <p class="lead">
+          I developed and tested the Python Tkinter interface,
+          integrated five advanced Oracle SQL reports, and
+          implemented data-entry forms for tours, customers,
+          bookings and payments.
+        </p>
+
+      </div>
+
+      <div class="features">
+
+        <article>
+
+          <h3>Database design</h3>
+
+          <p>
+            15 related tables, composite keys, normalized
+            payment subtypes and relational constraints.
+          </p>
+
+        </article>
+
+        <article>
+
+          <h3>Query development</h3>
+
+          <p>
+            Joins, aggregate functions, HAVING, subqueries
+            and UNION ALL.
+          </p>
+
+        </article>
+
+        <article>
+
+          <h3>Application integration</h3>
+
+          <p>
+            Python, Tkinter and SQL*Plus integration
+            in the original group project.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="shell footer">
+
+      <span>Lina Mustafa · Database systems</span>
+
+      <a href="../../../index.html#projects">
+        Back to selected work ↑
+      </a>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
