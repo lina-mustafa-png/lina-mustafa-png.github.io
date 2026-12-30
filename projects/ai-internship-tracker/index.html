@@ -9,30 +9,42 @@
 
     <link rel="icon" href="../../images/favicon.png">
     <link rel="stylesheet" href="../../style.css">
-    <link rel="stylesheet" href="style.css">
+
+    <script src="demo.js" defer></script>
 </head>
 
 <body class="case-page" id="top">
 
+    <!-- HEADER -->
+
     <header class="site-header">
+
         <div class="container nav-inner">
 
             <a class="brand" href="../../index.html">
+
                 <span class="monogram">LM<span>.</span></span>
+
                 <span class="brand-name">Lina Mustafa</span>
+
             </a>
 
             <nav aria-label="Project navigation">
-                <a href="../../index.html#projects">All work</a>
+
+                <a href="../../index.html#projects">
+                    All work
+                </a>
 
                 <a href="https://github.com/lina-mustafa-png/ai-internship-tracker"
                    target="_blank"
                    rel="noopener noreferrer">
                     GitHub ↗
                 </a>
+
             </nav>
 
         </div>
+
     </header>
 
     <main class="container case-container">
@@ -45,7 +57,9 @@
                 ← Back to projects
             </a>
 
-            <p class="category">Full-stack development / Artificial intelligence</p>
+            <p class="category">
+                Full-stack development / Artificial intelligence
+            </p>
 
             <h1>AI Internship <em>Tracker.</em></h1>
 
@@ -57,6 +71,7 @@
             </p>
 
             <ul class="tags">
+
                 <li>React</li>
                 <li>TypeScript</li>
                 <li>Python</li>
@@ -65,25 +80,326 @@
                 <li>Docker</li>
                 <li>Ollama</li>
                 <li>Pytest</li>
+
             </ul>
 
-            <a class="case-button"
-               href="https://github.com/lina-mustafa-png/ai-internship-tracker"
-               target="_blank"
-               rel="noopener noreferrer">
-                Explore source code ↗
-            </a>
+            <div class="case-actions">
+
+                <a class="case-button"
+                   href="#tracker-demo">
+                    Interactive demo ↓
+                </a>
+
+                <a class="case-button case-button-outline"
+                   href="https://github.com/lina-mustafa-png/ai-internship-tracker"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Explore source code ↗
+                </a>
+
+            </div>
 
         </section>
 
-        <figure class="case-visual">
-            <img src="images/dashboard.png"
-                 alt="Internship tracker dashboard with application statistics">
 
-            <figcaption>
-                Application overview using fictional demonstration data.
-            </figcaption>
-        </figure>
+        <!-- INTERACTIVE TRACKER DEMO -->
+
+        <section class="tracker-demo" id="tracker-demo">
+
+            <div class="tracker-heading">
+
+                <h2>Interactive <em>demo.</em></h2>
+
+                <p>
+                    Explore the application tracker by managing sample
+                    internship applications, updating their progress
+                    and analyzing résumé alignment.
+                </p>
+
+            </div>
+
+            <div class="tracker-dashboard">
+
+                <div class="tracker-dashboard-header">
+
+                    <div>
+
+                        <h3>Application dashboard</h3>
+
+                        <p>
+                            Interactive demonstration with sample applications
+                        </p>
+
+                    </div>
+
+                    <button type="button" id="ait-reset">
+                        ↻ Reset demo
+                    </button>
+
+                </div>
+
+
+                <!-- DASHBOARD STATISTICS -->
+
+                <div class="tracker-stats">
+
+                    <div class="tracker-stat">
+                        <span>Total applications</span>
+                        <strong id="ait-total">0</strong>
+                    </div>
+
+                    <div class="tracker-stat">
+                        <span>Applied</span>
+                        <strong id="ait-applied">0</strong>
+                    </div>
+
+                    <div class="tracker-stat">
+                        <span>Interviews</span>
+                        <strong id="ait-interviews">0</strong>
+                    </div>
+
+                    <div class="tracker-stat">
+                        <span>Offers</span>
+                        <strong id="ait-offers">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="tracker-workspace">
+
+                    <!-- APPLICATION MANAGEMENT -->
+
+                    <div class="tracker-applications">
+
+                        <div class="tracker-panel-heading">
+
+                            <h3>Applications</h3>
+
+                            <button
+                                class="tracker-primary"
+                                id="ait-add"
+                                type="button">
+                                + Add application
+                            </button>
+
+                        </div>
+
+                        <div class="tracker-toolbar">
+
+                            <input
+                                id="ait-search"
+                                type="search"
+                                aria-label="Search applications"
+                                placeholder="Search applications...">
+
+                            <select
+                                id="ait-filter"
+                                aria-label="Filter application status">
+
+                                <option value="All">All statuses</option>
+                                <option value="Saved">Saved</option>
+                                <option value="Applied">Applied</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Offer">Offer</option>
+                                <option value="Rejected">Rejected</option>
+
+                            </select>
+
+                        </div>
+
+                        <p
+                            id="ait-list-info"
+                            class="tracker-helper">
+                        </p>
+
+                        <div id="ait-applications"></div>
+
+                        <p
+                            id="ait-feedback"
+                            class="tracker-feedback"
+                            role="status">
+                        </p>
+
+                    </div>
+
+
+                    <!-- RESUME ANALYSIS -->
+
+                    <div class="tracker-analysis" id="ait-analysis">
+
+                        <h3>Résumé alignment</h3>
+
+                        <p class="tracker-helper">
+                            Explore a simulated version of the AI analysis workflow.
+                        </p>
+
+                        <div class="tracker-analysis-fields">
+
+                            <label for="ait-selected">
+                                Select application
+                            </label>
+
+                            <select id="ait-selected"></select>
+
+                            <label for="ait-resume">
+                                Sample résumé
+                            </label>
+
+                            <textarea
+                                id="ait-resume"
+                                rows="5"
+                                maxlength="4000"></textarea>
+
+                            <p class="tracker-helper">
+                                Edit the sample résumé to explore different
+                                matching results. Use fictional information only.
+                            </p>
+
+                            <div class="tracker-buttons">
+
+                                <button
+                                    class="tracker-primary"
+                                    id="ait-analyze"
+                                    type="button">
+                                    Analyze match ↗
+                                </button>
+
+                                <button
+                                    id="ait-sample"
+                                    type="button">
+                                    Use sample résumé
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="ait-results"
+                            class="tracker-results"
+                            aria-live="polite">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tracker-notice">
+
+                    <p>
+                        This browser-based demonstration uses fictional
+                        applications and keyword-based résumé matching.
+                        The original project uses React, FastAPI, PostgreSQL
+                        and a local AI model.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADD / EDIT APPLICATION FORM -->
+
+            <dialog
+                class="tracker-dialog"
+                id="ait-dialog"
+                aria-labelledby="ait-dialog-title">
+
+                <h3 id="ait-dialog-title">
+                    Add application
+                </h3>
+
+                <form id="ait-form">
+
+                    <label for="ait-company">
+                        Company
+                    </label>
+
+                    <input
+                        id="ait-company"
+                        type="text"
+                        maxlength="100"
+                        required
+                        placeholder="Company name">
+
+                    <label for="ait-title">
+                        Job title
+                    </label>
+
+                    <input
+                        id="ait-title"
+                        type="text"
+                        maxlength="120"
+                        required
+                        placeholder="Software Engineering Intern">
+
+                    <div class="tracker-form-grid">
+
+                        <div>
+
+                            <label for="ait-status">
+                                Status
+                            </label>
+
+                            <select id="ait-status">
+
+                                <option>Saved</option>
+                                <option>Applied</option>
+                                <option>Interview</option>
+                                <option>Offer</option>
+                                <option>Rejected</option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="ait-deadline">
+                                Deadline
+                            </label>
+
+                            <input
+                                id="ait-deadline"
+                                type="date">
+
+                        </div>
+
+                    </div>
+
+                    <label for="ait-description">
+                        Job description
+                    </label>
+
+                    <textarea
+                        id="ait-description"
+                        rows="5"
+                        maxlength="4000"
+                        placeholder="Enter a sample job description..."></textarea>
+
+                    <div class="tracker-buttons">
+
+                        <button
+                            class="tracker-primary"
+                            type="submit">
+                            Save application
+                        </button>
+
+                        <button
+                            id="ait-cancel"
+                            type="button">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+        </section>
+
 
         <!-- PROJECT OVERVIEW -->
 
@@ -94,6 +410,7 @@
             <div class="case-copy-grid">
 
                 <div>
+
                     <h3>The problem</h3>
 
                     <p>
@@ -102,9 +419,11 @@
                         deadlines, application statuses, and individual
                         job requirements.
                     </p>
+
                 </div>
 
                 <div>
+
                     <h3>The solution</h3>
 
                     <p>
@@ -114,11 +433,13 @@
                         to identify relevant qualifications and areas
                         for improvement.
                     </p>
+
                 </div>
 
             </div>
 
         </section>
+
 
         <!-- APPLICATION MANAGEMENT -->
 
@@ -132,19 +453,53 @@
                 All application records are stored in PostgreSQL.
             </p>
 
+
+            <!-- DASHBOARD SCREENSHOT -->
+
             <figure class="case-visual">
+
+                <img src="images/dashboard.png"
+                     alt="Internship tracker dashboard with application statistics"
+                     loading="lazy">
+
+                <figcaption>
+                    Application overview using fictional demonstration data.
+                </figcaption>
+
+            </figure>
+
+
+            <!-- APPLICATION CARDS SCREENSHOT -->
+
+            <figure class="case-visual">
+
                 <img src="images/applications.png"
                      alt="Application cards with statuses and deadline indicators"
                      loading="lazy">
+
+                <figcaption>
+                    Application management, status tracking and deadline monitoring.
+                </figcaption>
+
             </figure>
 
+
+            <!-- APPLICATION FORM SCREENSHOT -->
+
             <figure class="case-visual">
+
                 <img src="images/application-form.png"
                      alt="Application editing form with job details, dates and notes"
                      loading="lazy">
+
+                <figcaption>
+                    Creating and editing application records.
+                </figcaption>
+
             </figure>
 
         </section>
+
 
         <!-- AI ANALYSIS -->
 
@@ -162,31 +517,57 @@
             <div class="case-copy-grid ai-features">
 
                 <div>
+
                     <h3>Matching skills</h3>
-                    <p>Identifies relevant skills and supporting résumé evidence.</p>
+
+                    <p>
+                        Identifies relevant skills and supporting
+                        résumé evidence.
+                    </p>
+
                 </div>
 
                 <div>
+
                     <h3>Qualification gaps</h3>
-                    <p>Highlights requested skills not demonstrated in the résumé.</p>
+
+                    <p>
+                        Highlights requested skills not demonstrated
+                        in the résumé.
+                    </p>
+
                 </div>
 
                 <div>
+
                     <h3>Recommendations</h3>
-                    <p>Generates suggestions for highlighting experience and developing skills.</p>
+
+                    <p>
+                        Generates suggestions for highlighting experience
+                        and developing skills.
+                    </p>
+
                 </div>
 
                 <div>
+
                     <h3>Evidence validation</h3>
-                    <p>Checks generated quotations against the original résumé text.</p>
+
+                    <p>
+                        Checks generated quotations against the
+                        original résumé text.
+                    </p>
+
                 </div>
 
             </div>
 
             <figure class="case-visual">
+
                 <img src="images/ai-analysis.png"
                      alt="AI analysis displaying matching skills, evidence and recommendations"
                      loading="lazy">
+
             </figure>
 
             <p class="case-note">
@@ -197,6 +578,7 @@
 
         </section>
 
+
         <!-- SYSTEM ARCHITECTURE -->
 
         <section class="case-section">
@@ -206,35 +588,57 @@
             <div class="architecture">
 
                 <div class="architecture-node">
+
                     <p>Frontend</p>
+
                     <h3>React</h3>
+
                     <span>TypeScript / Vite</span>
+
                 </div>
 
-                <span class="architecture-arrow"
-                      aria-hidden="true">↔</span>
+                <span
+                    class="architecture-arrow"
+                    aria-hidden="true">
+                    ↔
+                </span>
 
                 <div class="architecture-node">
+
                     <p>REST API</p>
+
                     <h3>FastAPI</h3>
+
                     <span>Python / Pydantic</span>
+
                 </div>
 
-                <span class="architecture-arrow"
-                      aria-hidden="true">↔</span>
+                <span
+                    class="architecture-arrow"
+                    aria-hidden="true">
+                    ↔
+                </span>
 
                 <div class="architecture-services">
 
                     <div class="architecture-node">
+
                         <p>Database</p>
+
                         <h3>PostgreSQL</h3>
+
                         <span>SQLAlchemy / Alembic</span>
+
                     </div>
 
                     <div class="architecture-node">
+
                         <p>Local AI</p>
+
                         <h3>Ollama</h3>
+
                         <span>Qwen3 4B</span>
+
                     </div>
 
                 </div>
@@ -249,7 +653,8 @@
 
         </section>
 
-        <!-- ENGINEERING CHALLENGES -->
+
+        <!-- ENGINEERING DECISIONS -->
 
         <section class="case-section">
 
@@ -258,35 +663,47 @@
             <div class="decision-grid">
 
                 <article class="decision-card">
+
                     <h3>AI reliability</h3>
+
                     <p>
                         Implemented structured model outputs, quotation
                         validation, and a bounded retry mechanism to
                         reduce unsupported AI-generated evidence.
                     </p>
+
                 </article>
 
                 <article class="decision-card">
+
                     <h3>Data persistence</h3>
+
                     <p>
                         Established a containerized PostgreSQL database
                         with SQLAlchemy models and Alembic migrations
                         to manage schema changes.
                     </p>
+
                 </article>
 
                 <article class="decision-card">
+
                     <h3>Software quality</h3>
+
                     <p>
                         Implemented automated API and unit tests,
                         input validation, environment configuration,
                         and error handling.
                     </p>
+
                 </article>
 
             </div>
 
         </section>
+
+
+        <!-- EXPLORE IMPLEMENTATION -->
 
         <section class="case-closing">
 
@@ -301,19 +718,32 @@
                href="https://github.com/lina-mustafa-png/ai-internship-tracker"
                target="_blank"
                rel="noopener noreferrer">
+
                 View GitHub repository ↗
+
             </a>
 
         </section>
 
     </main>
 
+
+    <!-- FOOTER -->
+
     <footer class="site-footer">
+
         <div class="container footer-inner">
+
             <span>Lina Mustafa</span>
-            <a href="#top">Back to top ↑</a>
+
+            <a href="#top">
+                Back to top ↑
+            </a>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>
