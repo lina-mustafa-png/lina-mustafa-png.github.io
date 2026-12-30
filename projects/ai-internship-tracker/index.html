@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AI Internship Tracker | Lina Mustafa</title>
+
+    <link rel="icon" href="../../images/favicon.png">
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="case-page" id="top">
+
+    <header class="site-header">
+        <div class="container nav-inner">
+
+            <a class="brand" href="../../index.html">
+                <span class="monogram">LM<span>.</span></span>
+                <span class="brand-name">Lina Mustafa</span>
+            </a>
+
+            <nav aria-label="Project navigation">
+                <a href="../../index.html#projects">All work</a>
+
+                <a href="https://github.com/lina-mustafa-png/ai-internship-tracker"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container case-container">
+
+        <!-- PROJECT INTRODUCTION -->
+
+        <section class="case-hero">
+
+            <a class="back-link" href="../../index.html#projects">
+                ← Back to projects
+            </a>
+
+            <p class="category">Full-stack development / Artificial intelligence</p>
+
+            <h1>AI Internship <em>Tracker.</em></h1>
+
+            <p class="case-intro">
+                An intelligent application management platform that
+                helps students organize their internship search and
+                evaluate their résumés against job descriptions using
+                a locally hosted large language model.
+            </p>
+
+            <ul class="tags">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Python</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+                <li>Ollama</li>
+                <li>Pytest</li>
+            </ul>
+
+            <a class="case-button"
+               href="https://github.com/lina-mustafa-png/ai-internship-tracker"
+               target="_blank"
+               rel="noopener noreferrer">
+                Explore source code ↗
+            </a>
+
+        </section>
+
+        <figure class="case-visual">
+            <img src="images/dashboard.png"
+                 alt="Internship tracker dashboard with application statistics">
+
+            <figcaption>
+                Application overview using fictional demonstration data.
+            </figcaption>
+        </figure>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="case-section">
+
+            <h2>The <em>idea.</em></h2>
+
+            <div class="case-copy-grid">
+
+                <div>
+                    <h3>The problem</h3>
+
+                    <p>
+                        Managing multiple internship applications can
+                        become overwhelming, particularly when tracking
+                        deadlines, application statuses, and individual
+                        job requirements.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>The solution</h3>
+
+                    <p>
+                        I developed a centralized application tracker
+                        that combines persistent application management
+                        with AI-powered résumé analysis, allowing users
+                        to identify relevant qualifications and areas
+                        for improvement.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- APPLICATION MANAGEMENT -->
+
+        <section class="case-section">
+
+            <h2>Application <em>management.</em></h2>
+
+            <p class="case-description">
+                Create, edit, and delete applications, search opportunities,
+                track application progress, and identify upcoming deadlines.
+                All application records are stored in PostgreSQL.
+            </p>
+
+            <figure class="case-visual">
+                <img src="images/applications.png"
+                     alt="Application cards with statuses and deadline indicators"
+                     loading="lazy">
+            </figure>
+
+            <figure class="case-visual">
+                <img src="images/application-form.png"
+                     alt="Application editing form with job details, dates and notes"
+                     loading="lazy">
+            </figure>
+
+        </section>
+
+        <!-- AI ANALYSIS -->
+
+        <section class="case-section">
+
+            <h2>Intelligent résumé <em>analysis.</em></h2>
+
+            <p class="case-description">
+                The application compares extracted PDF résumé text
+                with job requirements using Qwen3, running locally
+                through Ollama. Responses are structured and validated
+                before being presented to the user.
+            </p>
+
+            <div class="case-copy-grid ai-features">
+
+                <div>
+                    <h3>Matching skills</h3>
+                    <p>Identifies relevant skills and supporting résumé evidence.</p>
+                </div>
+
+                <div>
+                    <h3>Qualification gaps</h3>
+                    <p>Highlights requested skills not demonstrated in the résumé.</p>
+                </div>
+
+                <div>
+                    <h3>Recommendations</h3>
+                    <p>Generates suggestions for highlighting experience and developing skills.</p>
+                </div>
+
+                <div>
+                    <h3>Evidence validation</h3>
+                    <p>Checks generated quotations against the original résumé text.</p>
+                </div>
+
+            </div>
+
+            <figure class="case-visual">
+                <img src="images/ai-analysis.png"
+                     alt="AI analysis displaying matching skills, evidence and recommendations"
+                     loading="lazy">
+            </figure>
+
+            <p class="case-note">
+                AI-generated interpretations require human review.
+                Résumé processing and model inference run locally
+                in the current single-user implementation.
+            </p>
+
+        </section>
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+        <section class="case-section">
+
+            <h2>System <em>architecture.</em></h2>
+
+            <div class="architecture">
+
+                <div class="architecture-node">
+                    <p>Frontend</p>
+                    <h3>React</h3>
+                    <span>TypeScript / Vite</span>
+                </div>
+
+                <span class="architecture-arrow"
+                      aria-hidden="true">↔</span>
+
+                <div class="architecture-node">
+                    <p>REST API</p>
+                    <h3>FastAPI</h3>
+                    <span>Python / Pydantic</span>
+                </div>
+
+                <span class="architecture-arrow"
+                      aria-hidden="true">↔</span>
+
+                <div class="architecture-services">
+
+                    <div class="architecture-node">
+                        <p>Database</p>
+                        <h3>PostgreSQL</h3>
+                        <span>SQLAlchemy / Alembic</span>
+                    </div>
+
+                    <div class="architecture-node">
+                        <p>Local AI</p>
+                        <h3>Ollama</h3>
+                        <span>Qwen3 4B</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="case-description">
+                The frontend communicates with FastAPI through REST
+                endpoints. The backend manages database persistence,
+                PDF extraction, local AI inference, and response validation.
+            </p>
+
+        </section>
+
+        <!-- ENGINEERING CHALLENGES -->
+
+        <section class="case-section">
+
+            <h2>Engineering <em>decisions.</em></h2>
+
+            <div class="decision-grid">
+
+                <article class="decision-card">
+                    <h3>AI reliability</h3>
+                    <p>
+                        Implemented structured model outputs, quotation
+                        validation, and a bounded retry mechanism to
+                        reduce unsupported AI-generated evidence.
+                    </p>
+                </article>
+
+                <article class="decision-card">
+                    <h3>Data persistence</h3>
+                    <p>
+                        Established a containerized PostgreSQL database
+                        with SQLAlchemy models and Alembic migrations
+                        to manage schema changes.
+                    </p>
+                </article>
+
+                <article class="decision-card">
+                    <h3>Software quality</h3>
+                    <p>
+                        Implemented automated API and unit tests,
+                        input validation, environment configuration,
+                        and error handling.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="case-closing">
+
+            <h2>Explore the <em>implementation.</em></h2>
+
+            <p>
+                View the complete source code, installation instructions,
+                and technical documentation on GitHub.
+            </p>
+
+            <a class="case-button"
+               href="https://github.com/lina-mustafa-png/ai-internship-tracker"
+               target="_blank"
+               rel="noopener noreferrer">
+                View GitHub repository ↗
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Lina Mustafa</span>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+
+</body>
+</html>

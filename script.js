@@ -167,10 +167,12 @@ function activateProject(index) {
 
     if (stage && demoLink) {
         stage.href = demoLink.href;
+        stage.target = demoLink.target;
+        stage.rel = demoLink.rel;
 
         stage.setAttribute(
             "aria-label",
-            demoLink.getAttribute("aria-label") || "Open project demo"
+            demoLink.getAttribute("aria-label") || "Open project"
         );
     }
 }
